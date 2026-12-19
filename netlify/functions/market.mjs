@@ -63,9 +63,31 @@ async function weeklyPE(){
 }
 function flat(s){return s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>|&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')}
 function usDate(s){const d=Date.parse(s+' 12:00 UTC');if(!isFinite(d)||d>Date.now()+86400000)throw Error();return iso(d).slice(0,10)}
+// Cache only validated FRED observations between warm invocations.
+// Limit connections to a single provider and retry only failed inputs.
+const observations=new Map();
+async function loadSeries(names,values){
+ const queue=names.slice(),deadline=Date.now()+15000;
+ async function worker(){
+  while(queue.length&&Date.now()<deadline){
+   const id=queue.shift(),old=observations.get(id);
+   if(old&&Date.now()<old.expires){values[id]=old.rows;continue}
+   try{
+    const rows=await fred(id);
+    if(old&&rows.at(-1)[0]<old.rows.at(-1)[0])continue;
+    observations.set(id,{rows,expires:Date.now()+(id==='SP500'?900000:3600000)});
+    values[id]=rows
+   }catch{}
+  }
+ }
+ let timer;
+ try{
+  await Promise.race([Promise.all(Array.from({length:3},worker)),new Promise(resolve=>{timer=setTimeout(resolve,15500)})]);
+ }finally{clearTimeout(timer)}
+}
 async function fundamentals(){
  const out={},names=['SP500','DGS10','CPIAUCNS','NCBEILQ027S','TLBSNNCB','TABSNNCB','BOGZ1LM883164115Q','BOGZ1LM564090005Q','BOGZ1LM554090005Q','GDP'],values={};
- const tasks=names.map(async id=>{values[id]=await fred(id)});
+ const tasks=[loadSeries(names,values)];
  tasks.push((async()=>{
  let s=flat(await download('https://www.gurufocus.com/shiller-PE.php'));
  let dt=s.match(/as of ([A-Z][a-z]+ \d{1,2}, \d{4})/i)||s.match(/Date:\s*\w+,\s*(\d{1,2} \w+ \d{4})/i);
@@ -129,8 +151,9 @@ async function api(request,env,ctx){
  try{
  const data=isQuote?await getMarket(env?.MASSIVE_API_KEY):await fundamentals();
  if(!Object.keys(data).length)throw Error('No data');
- const ttl=isQuote?30:1800;
- let res=Response.json(data,{headers:{'Cache-Control':'public, max-age='+ttl,'Netlify-CDN-Cache-Control':'public, s-maxage='+ttl}});
+ const full=['cape','eps','forward','q','buffett','cpi','bond'].every(k=>data[k]);
+ const ttl=isQuote?30:full?1800:300;
+ let res=Response.json(data,{headers:{'Cache-Control':'public, max-age='+ttl,'Netlify-CDN-Cache-Control':'public, durable, s-maxage='+ttl}});
  if(cache&&ctx?.waitUntil)ctx.waitUntil(cache.put(k,res.clone()));
  return res
  }catch{return Response.json({error:'Unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})}

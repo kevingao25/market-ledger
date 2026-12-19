@@ -26,7 +26,7 @@ Netlify reads `netlify.toml`, runs `npm run build`, publishes `public/` and depl
 
 ## Sources and refresh
 
-The active page checks for price updates every minute and fundamentals hourly. Each input retains its last valid date. The Methods panel lists sources and timestamps.
+The active page checks for price updates every minute and fundamentals hourly. Partial responses trigger another fundamentals check after 15 minutes. Quotes render independently of these checks. Each input retains its last valid date. The Methods panel lists sources and timestamps.
 
 - Quotes use Yahoo Finance with a FRED closing-price fallback. The optional Massive feed requires an entitled I:SPX subscription. Keep `MASSIVE_API_KEY` in the server environment. Only recent open-session quotes explicitly identified as real time receive a live label.
 - FRED supplies rates, CPI, balance sheets and market capitalization inputs through its public tables and CSV files. GuruFocus, YCharts and StreetStats supply earnings inputs on a best-effort basis. When available, Testfolio multiples are paired with same-day index closes to estimate real and trailing earnings. The FactSet Earnings Insight weekly forward P/E uses the previous trading close. An asterisk identifies these estimates. If a source is missing or older than the saved value, the dashboard keeps its dated value. Provider changes and rate limits may delay updates.

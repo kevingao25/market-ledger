@@ -35,7 +35,7 @@ assert.equal(feed.eps.val,307.20);
 
 `,context);
 const pkg=await import('./netlify/functions/market.mjs');
-const run=async path=>pkg.default(new Request('https://example.org/api/'+path));
+let run=async path=>pkg.default(new Request('https://example.org/api/'+path));
 const fixture={SP500:'2026-09-30,7651.54\n2026-12-17,7196.60\n2026-12-18,7301.33',DGS10:'2026-12-18,4.98',CPIAUCNS:'2025-11-01,324.122\n2026-11-01,336.040',NCBEILQ027S:84181482,TLBSNNCB:33189435,TABSNNCB:73641623,BOGZ1LM883164115Q:94690281,BOGZ1LM564090005Q:16149621,BOGZ1LM554090005Q:252539,GDP:33060};
 global.fetch=async url=>{
  if(url.includes('gurufocus'))return new Response('Shiller PE: 37.8 S&P 500: 7,301.33 as of December 18, 2026');
@@ -47,6 +47,11 @@ global.fetch=async url=>{
 let data=await (await run('fundamentals')).json();
 assert.equal(data.q.ref,7651.54);assert.equal(data.q.date,'2026-09-30');assert.equal(data.buffett.val.toFixed(1),'236.8');assert.equal(data.eps.val,307.2);assert.equal(data.bond.val,4.98);assert.equal(data.forward.val,424.4);assert.ok(data.cape.val>193);assert.equal(data.cpi.val.toFixed(2),'3.68');
 assert.equal((await (await run('market')).json()).quote.price,7301.33);
+const isolated=async suffix=>{
+ const module=await import('./netlify/functions/market.mjs?'+suffix);
+ return path=>module.default(new Request('https://example.org/api/'+path))
+};
+run=await isolated('partial');
 let month='12-18';
 global.fetch=async url=>{
  if(url.includes('/data/SP500.txt'))return new Response('<tr><th scope="row">2026-06-30</th><td> 6450.00</td></tr> #2026-09-30| 7651.54 #2026-'+month+'|7301.33');
@@ -60,6 +65,7 @@ assert.equal(partial.cape.date,'2026-12-18');
 assert.equal((await (await run('market')).json()).quote.at,'2026-12-18T21:00:00.000Z');
 month='10-02';
 assert.equal((await (await run('market')).json()).quote.at,'2026-10-02T20:00:00.000Z');
+run=await isolated('offline');
 global.fetch=async()=>{throw Error('offline')};
 assert.equal((await run('market')).status,503);assert.equal((await run('fundamentals')).status,503);
 assert.equal((await run('bogus')).status,404);

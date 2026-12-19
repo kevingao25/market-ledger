@@ -324,6 +324,10 @@ function help(){
  [T('远期每股盈利','Forward EPS'),feed.forward.date,forwardSource()],
  [T('十年期美债','10Y Treasury'),feed.bond.date,link(feed.bond.date===base.bond.date?15:14,'US 10Y')]];
  $('copy').innerHTML='<h3>'+T('各项数据截至','Source dates')+'</h3><table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><p>'+T('* 估算值。用同日标普收盘价除以公布的估值倍数。FactSet 周报采用报告发布前一个交易日的收盘价。','* Estimates use the closing index level divided by the published multiple. FactSet uses the close before the weekly report.')+'</p><p>'+(hosted?T('页面打开时每分钟检查指数行情，每小时检查基本面。数据源可能延迟。无法联网时保留最近可用的数据，月度与季度数据按发布频率更新。','While open, the page polls prices every minute and fundamentals hourly. Feeds can lag. If a source fails, its last available values remain in use. Monthly and quarterly inputs change on release.'):T('这是独立预览版。内嵌页面默认显示保存的快照。手动刷新需要数据源允许浏览器直接访问，失败时保留最近可用值。','This preview starts from a saved snapshot. Refreshing depends on the data providers allowing direct browser requests. If unavailable, saved readings remain visible.'))+'</p><h3>'+T('怎么看分位','Reading the percentiles')+'</h3><p>'+T('沿用 ','Uses the five measures from ')+link(0,'Charles Schwab')+T(' 的五项指标。综合分位取五个估值分位的中位数，综合点位取五个对应点位的中位数。P5 和 P95 分别标出最便宜和最贵的 5%。分位越高，估值越贵。','. The headline rank and each implied level use the median across the five measures. P5 and P95 mark the cheapest and richest 5%. Higher ranks mean richer valuations.')+'</p><p>'+T('固定参考样本为 ','Fixed historical reference from ')+(2026-years)+' Q4 – 2026 Q3 · '+years*4+T(' 个季度。按历史排序线性插值，P25 至 P75 为适中区间。分位不代表涨跌概率。',' quarters. Ranks use linear interpolation. P25–P75 is the mid-range. Percentiles are not probabilities of future returns.')+'</p><h3>'+T('点位与模拟','Levels and scenarios')+'</h3><p>'+T('保持盈利、通胀、利率、资产、负债和 GDP 不变，反求各分位对应的标普点位。按标普涨跌幅近似全市场与非金融企业市值变化。主图蓝线是实际行情，虚线是按当前基本面推算的固定点位。模拟只改变估值读数。','Levels hold earnings, inflation, rates, assets, liabilities and GDP fixed. Market capitalization and nonfinancial equity are scaled with the index. The blue line shows observed prices. Dashed lines use current fundamentals. Scenarios change modeled readings only.')+'</p><p>'+T('历史市盈率取季末月均价口径。其余数据按所属季度匹配，可能含修订。结果仅供研究。','Historical P/E and CAPE use quarter-end monthly averages. Other inputs are matched by quarter and can include revisions. For research only.')+'</p>';
+ if(missing.length){
+  const labels={cape:'CAPE',buffett:T('巴菲特指标','Buffett'),eps:T('滚动盈利','Trailing EPS'),cpi:'CPI',q:T('托宾 Q','Tobin’s Q'),forward:T('预期盈利','Forward EPS'),bond:T('国债收益率','Treasury yield')};
+  $('copy').innerHTML='<p role="status">'+T('以下数据源暂不可用，沿用表内日期的数值。','Using saved values for unavailable inputs. ')+missing.map(k=>labels[k]).join(T('、',', '))+'</p>'+$('copy').innerHTML
+ }
  if(!$('dialog').open)$('dialog').showModal()
 }
 $('dismiss').onclick=()=>$('dialog').close();
@@ -360,30 +364,38 @@ function merge(payload){
  if(Array.isArray(payload.extra)&&payload.extra.length)extra=payload.extra.filter(row=>row[0]>20261218&&row[1]>500);
  if(payload.quote&&['AP','FRED','Yahoo','Massive'].includes(payload.quote.source)&&Date.parse(payload.quote.at)>=Date.parse(feed.quote.at)&&Number.isFinite(payload.quote.price))feed.quote=saneQuote(payload.quote);
 }
-let pending=false,macroTime=0;
-async function refresh(force=false){
- if(pending||(!force&&document.hidden))return;
- state='loading';pending=true;drawStatus();
- let check=Date.now()-macroTime>3600000||force;
- async function get(path){
- if(!hosted)return {};
- return download('/api/'+path)
- }
- try{
- let report=await Promise.allSettled([get('market'),check?get('fundamentals'):Promise.resolve({})]);
- let q=report[0].value?.quote;
- let old=Date.parse(feed.quote.at);
- if(q)merge({quote:q});
- if(report[1].value){merge(report[1].value);if(check&&Object.keys(report[1].value).length)macroTime=Date.now()}
- state=q&&Date.parse(q.at)>=old?'ok':'offline';
- if(state==='ok')lastCheck=Date.now();
+let pending=false,macroTime=0,macroPending=false,missing=[];
+function redraw(){
  save('ledger-data-v3',JSON.stringify({...feed,extra}));
- }catch{state='offline'}finally{
- pending=false;drawStatus();if(!scenario)price=feed.quote.price;
- const active=document.activeElement;
- const focusIndex=active?.closest?.('[data-i]')?.dataset.i;render();
- if(focusIndex!=null)$('table').querySelector('[data-i="'+focusIndex+'"]').focus({preventScroll:true});
+ if(!scenario)price=feed.quote.price;
+ const focusIndex=document.activeElement?.closest?.('[data-i]')?.dataset.i;
+ render();
+ if(focusIndex!=null)$('table').querySelector('[data-i="'+focusIndex+'"]')?.focus({preventScroll:true});
  if($('dialog').open)help()
+}
+async function refreshInputs(){
+ if(macroPending)return;
+ macroPending=true;
+ let data={};
+ try{data=await download('/api/fundamentals');merge(data)}catch{}
+ finally{
+  missing=['cape','buffett','eps','cpi','q','forward','bond'].filter(k=>!data[k]);
+  macroTime=Date.now()-(missing.length?45*60000:0);
+  macroPending=false;
+  redraw()
+ }
+}
+async function refresh(force=false){
+ if(pending||(!force&&document.hidden)||!hosted)return;
+ state='loading';pending=true;drawStatus();
+ if(Date.now()-macroTime>=3600000||force)void refreshInputs();
+ try{
+  const {quote}=await download('/api/market');
+  if(!quote||Date.parse(quote.at)<Date.parse(feed.quote.at))throw Error('Stale quote');
+  merge({quote});
+  state='ok';lastCheck=Date.now();
+ }catch{state='offline'}finally{
+  pending=false;drawStatus();redraw()
  }
 }
 try{let cache=JSON.parse(get('ledger-data-v3'));if(cache)merge(cache)}catch{}
@@ -391,7 +403,7 @@ price=feed.quote.price;
 menu();render();
 $('dialog').addEventListener('close',render);
 if('ResizeObserver' in window)new ResizeObserver(graphs).observe($('mainChart'));
-if(hosted||location.protocol==='file:'){
+if(hosted){
  refresh();
  setInterval(()=>refresh(),60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastCheck>45000)refresh()})
