@@ -303,18 +303,27 @@ function chart(i){
  el.onkeydown=e=>{if(e.key==='Escape')hide();if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}}
 }
 function graphs(){chart(-1);for(const i of expanded)chart(i)}
+function forwardSource(){
+ const {report,date}=feed.forward;
+ if(/^\d{4}-\d\d-\d\d$/.test(report)){
+  const code=report.slice(5,7)+report.slice(8)+report.slice(2,4);
+  links[16]=links[16].replace(/\d{6}\.pdf$/,code+'.pdf');
+  return link(16,'FactSet*');
+ }
+ return date===base.forward.date?link(16,'FactSet*'):link(17,'StreetStats');
+}
 function help(){
  $('helpTitle').textContent=T('数据与方法','Data & methodology');
  $('dismiss').innerHTML=cross;$('dismiss').setAttribute('aria-label',T('关闭','Close'));
  let rows=[[T('标普 500','S&P 500'),stamp(feed.quote.at),link(({AP:1,FRED:2,Yahoo:18,Massive:19})[feed.quote.source]??2,feed.quote.source)],
- [T('十年实际盈利','Real EPS base'),feed.cape.date,link(4,'GuruFocus')],
+ [T('十年实际盈利','Real EPS base'),feed.cape.date,feed.cape.provider==='Testfolio'?link(3,'Testfolio*'):link(4,'GuruFocus')],
  [T('总市值 / GDP','Market cap / GDP'),feed.buffett.date,link(6,'Z.1 / GDP')],
- [T('滚动每股盈利','Trailing EPS'),feed.eps.date,link(8,'YCharts')],
+ [T('滚动每股盈利','Trailing EPS'),feed.eps.date,feed.eps.provider==='Testfolio'?link(7,'Testfolio*'):link(8,'YCharts')],
  ['CPI',feed.cpi.date.slice(0,7),link(9,'FRED')],
  [T('非金融企业资产负债表','Corporate balance sheet'),feed.q.date,link(12,'Fed Z.1')],
- [T('远期每股盈利','Forward EPS'),feed.forward.date,feed.forward.date===base.forward.date?link(16,'FactSet'):link(17,'StreetStats')],
+ [T('远期每股盈利','Forward EPS'),feed.forward.date,forwardSource()],
  [T('十年期美债','10Y Treasury'),feed.bond.date,link(feed.bond.date===base.bond.date?15:14,'US 10Y')]];
- $('copy').innerHTML='<h3>'+T('各项数据截至','Source dates')+'</h3><table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><p>'+(hosted?T('页面打开时每分钟检查指数行情，每小时检查基本面。数据源可能延迟。无法联网时保留最近可用的数据，月度与季度数据按发布频率更新。','While open, the page polls prices every minute and fundamentals hourly. Feeds can lag. If a source fails, its last available values remain in use. Monthly and quarterly inputs change on release.'):T('这是独立预览版。内嵌页面默认显示保存的快照。手动刷新需要数据源允许浏览器直接访问，失败时保留最近可用值。','This preview starts from a saved snapshot. Refreshing depends on the data providers allowing direct browser requests. If unavailable, saved readings remain visible.'))+'</p><h3>'+T('怎么看分位','Reading the percentiles')+'</h3><p>'+T('沿用 ','Uses the five measures from ')+link(0,'Charles Schwab')+T(' 的五项指标。综合分位取五个估值分位的中位数，综合点位取五个对应点位的中位数。P5 和 P95 分别标出最便宜和最贵的 5%。分位越高，估值越贵。','. The headline rank and each implied level use the median across the five measures. P5 and P95 mark the cheapest and richest 5%. Higher ranks mean richer valuations.')+'</p><p>'+T('固定参考样本为 ','Fixed historical reference from ')+(2026-years)+' Q4 – 2026 Q3 · '+years*4+T(' 个季度。按历史排序线性插值，P25 至 P75 为适中区间。分位不代表涨跌概率。',' quarters. Ranks use linear interpolation. P25–P75 is the mid-range. Percentiles are not probabilities of future returns.')+'</p><h3>'+T('点位与模拟','Levels and scenarios')+'</h3><p>'+T('保持盈利、通胀、利率、资产、负债和 GDP 不变，反求各分位对应的标普点位。按标普涨跌幅近似全市场与非金融企业市值变化。主图蓝线是实际行情，虚线是按当前基本面推算的固定点位。模拟只改变估值读数。','Levels hold earnings, inflation, rates, assets, liabilities and GDP fixed. Market capitalization and nonfinancial equity are scaled with the index. The blue line shows observed prices. Dashed lines use current fundamentals. Scenarios change modeled readings only.')+'</p><p>'+T('历史市盈率取季末月均价口径。其余数据按所属季度匹配，可能含修订。结果仅供研究。','Historical P/E and CAPE use quarter-end monthly averages. Other inputs are matched by quarter and can include revisions. For research only.')+'</p>';
+ $('copy').innerHTML='<h3>'+T('各项数据截至','Source dates')+'</h3><table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><p>'+T('* 估算值。用同日标普收盘价除以公布的估值倍数。FactSet 周报采用报告发布前一个交易日的收盘价。','* Estimates use the closing index level divided by the published multiple. FactSet uses the close before the weekly report.')+'</p><p>'+(hosted?T('页面打开时每分钟检查指数行情，每小时检查基本面。数据源可能延迟。无法联网时保留最近可用的数据，月度与季度数据按发布频率更新。','While open, the page polls prices every minute and fundamentals hourly. Feeds can lag. If a source fails, its last available values remain in use. Monthly and quarterly inputs change on release.'):T('这是独立预览版。内嵌页面默认显示保存的快照。手动刷新需要数据源允许浏览器直接访问，失败时保留最近可用值。','This preview starts from a saved snapshot. Refreshing depends on the data providers allowing direct browser requests. If unavailable, saved readings remain visible.'))+'</p><h3>'+T('怎么看分位','Reading the percentiles')+'</h3><p>'+T('沿用 ','Uses the five measures from ')+link(0,'Charles Schwab')+T(' 的五项指标。综合分位取五个估值分位的中位数，综合点位取五个对应点位的中位数。P5 和 P95 分别标出最便宜和最贵的 5%。分位越高，估值越贵。','. The headline rank and each implied level use the median across the five measures. P5 and P95 mark the cheapest and richest 5%. Higher ranks mean richer valuations.')+'</p><p>'+T('固定参考样本为 ','Fixed historical reference from ')+(2026-years)+' Q4 – 2026 Q3 · '+years*4+T(' 个季度。按历史排序线性插值，P25 至 P75 为适中区间。分位不代表涨跌概率。',' quarters. Ranks use linear interpolation. P25–P75 is the mid-range. Percentiles are not probabilities of future returns.')+'</p><h3>'+T('点位与模拟','Levels and scenarios')+'</h3><p>'+T('保持盈利、通胀、利率、资产、负债和 GDP 不变，反求各分位对应的标普点位。按标普涨跌幅近似全市场与非金融企业市值变化。主图蓝线是实际行情，虚线是按当前基本面推算的固定点位。模拟只改变估值读数。','Levels hold earnings, inflation, rates, assets, liabilities and GDP fixed. Market capitalization and nonfinancial equity are scaled with the index. The blue line shows observed prices. Dashed lines use current fundamentals. Scenarios change modeled readings only.')+'</p><p>'+T('历史市盈率取季末月均价口径。其余数据按所属季度匹配，可能含修订。结果仅供研究。','Historical P/E and CAPE use quarter-end monthly averages. Other inputs are matched by quarter and can include revisions. For research only.')+'</p>';
  if(!$('dialog').open)$('dialog').showModal()
 }
 $('dismiss').onclick=()=>$('dialog').close();
@@ -326,82 +335,26 @@ $('target').oninput=e=>{let p=+e.target.value;if(p>=1000&&p<=20000){price=p;$('s
 $('target').onchange=e=>model(Math.round(Math.max(1000,Math.min(20000,+e.target.value||price))*100)/100);
 $('target').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 window.addEventListener('resize',graphs);
-async function download(url,json=false,key){
- const controller=new AbortController(),t=setTimeout(()=>controller.abort(),5500);
- try{let r=await fetch(url,{signal:controller.signal,headers:key?{Authorization:'Bearer '+key}:{},redirect:key?'error':'follow'});
- if(!r.ok)throw Error('Feed '+r.status);
- return json?await r.json():await r.text()}finally{clearTimeout(t)}
+const hosted=true;
+async function download(path){
+ const resp=await fetch(path,{signal:AbortSignal.timeout(21000)});
+ if(!resp.ok)throw Error('Unavailable');
+ return resp.json()
 }
-const iso=t=>new Date(t).toISOString();
 function saneQuote(q){
  if(!q||!(q.price>500&&q.price<50000)||!isFinite(Date.parse(q.at))||Date.parse(q.at)>Date.now()+300000)throw Error('Invalid quote');
  return q
 }
-async function getMarket(key){
- if(key)try{
- let data=await download('https://api.massive.com/v3/snapshot/indices?ticker=I%3ASPX',true,key),r=data.results.find(x=>x.ticker==='I:SPX');
- return {quote:saneQuote({price:+r.value,prev:+r.session?.previous_close||null,at:iso(r.last_updated/1e6),source:'Massive',mode:r.timeframe==='REAL-TIME'&&r.market_status==='open'?'live':r.market_status==='closed'?'close':'delay'})}
- }catch{}
- try{
- let data=await download('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=1mo',true),r=data.chart.result[0],m=r.meta;
- if(m.symbol!=='^GSPC')throw Error();
- let v=r.indicators.quote[0].close.filter(Number.isFinite);
- return {quote:saneQuote({price:+m.regularMarketPrice,prev:v.at(-2)||null,at:iso(m.regularMarketTime*1000),source:'Yahoo',mode:'delay'})}
- }catch{}
- const rows=await fred('SP500'),[date,price]=rows.at(-1);
- return {quote:saneQuote({price,prev:rows.at(-2)[1],at:nyClose(date),source:'FRED',mode:'close'})}
-}
-function nyClose(d){
- let dt=new Date(d+'T21:00:00Z'),h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit'}).format(dt);
- return iso(+dt+(16-h)*36e5)
-}
-async function fred(id){
- const x=await download('https://fred.stlouisfed.org/graph/fredgraph.csv?id='+id+'&cosd=2025-01-01');
- const arr=x.trim().split(/\r?\n/).map(s=>s.split(',')).filter(([d,n])=>/^\d{4}-\d\d-\d\d$/.test(d)&&n&&Number.isFinite(+n)).map(([d,n])=>[d,+n]);
- if(!arr.length)throw Error('No observations');
- return arr
-}
-function flat(s){return s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>|&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')}
-function usDate(s){const d=Date.parse(s+' 12:00 UTC');if(!isFinite(d)||d>Date.now()+86400000)throw Error();return iso(d).slice(0,10)}
-async function fundamentals(){
- const out={},names=['SP500','DGS10','CPIAUCNS','NCBEILQ027S','TLBSNNCB','TABSNNCB','BOGZ1LM883164115Q','BOGZ1LM564090005Q','BOGZ1LM554090005Q','GDP'],values={};
- const tasks=names.map(async id=>{values[id]=await fred(id)});
- tasks.push((async()=>{
- let s=flat(await download('https://www.gurufocus.com/shiller-PE.php'));
- let dt=s.match(/as of ([A-Z][a-z]+ \d{1,2}, \d{4})/i)||s.match(/Date:\s*\w+,\s*(\d{1,2} \w+ \d{4})/i);
- let v=+s.match(/Shiller PE\s*:\s*([\d.]+)/i)?.[1],p=+s.match(/S&P 500\s*:\s*([\d,.]+)/i)?.[1]?.replaceAll(',','');
- if(dt&&v>4&&v<160&&p>500)out.cape={date:usDate(dt[1]),val:p/v}
- })(),(async()=>{
- let s=flat(await download('https://ycharts.com/indicators/sp_500_eps_ttm'));
- let m=s.match(/([\d.]+)\s*(?:USD\s*)?for Q([1-4])\s+(\d{4})/i);
- if(m&&+m[1]>0)out.eps={date:iso(Date.UTC(+m[3],+m[2]*3,0)).slice(0,10),val:+m[1]}
- })(),(async()=>{
- let s=flat(await download('https://streetstats.finance/valuation/market'));
- let m=s.match(/market close on ([a-z]+\s+\d{1,2}, \d{4}).{0,280}?forward 12-month earnings of \$([\d.]+) per share/i);
- if(m&&+m[2]>50&&+m[2]<2000)out.forward={date:usDate(m[1]),val:+m[2]}
- })());
- await Promise.allSettled(tasks);
- let {SP500:sp,DGS10:rates,CPIAUCNS:c}=values;
- if(sp)out.extra=sp.filter(([d])=>d>'2026-12-18').map(([d,p])=>[+d.replaceAll('-',''),p]);
- if(rates){let [date,val]=rates.at(-1);out.bond={date,val}}
- if(c){let [date,num]=c.at(-1),prior=c.find(row=>row[0]===(+date.slice(0,4)-1)+date.slice(4));if(prior)out.cpi={date,val:100*(num/prior[1]-1)}}
- function matched(ids,apply){
- if(!sp||!ids.every(id=>values[id]))return;
- let all=ids.map(id=>new Map(values[id])),d=Array.from(all[0].keys()).reverse().find(d=>all.every(m=>m.has(d)));
- if(!d)return;
- let date=iso(Date.UTC(+d.slice(0,4),+d.slice(5,7)+2,0)).slice(0,10),day=sp.findLast(([s])=>s<=date);
- if(!day||Date.parse(date)-Date.parse(day[0])>5*86400000)return;
- apply(date,day[1],...all.map(m=>m.get(d)))
- }
- matched(names.slice(3,6),(date,ref,eq,debt,assets)=>{out.q={date,ref,eq,debt,assets}});
- matched(names.slice(6),(date,ref,m,e,f,gdp)=>{out.buffett={date,ref,val:(m-e-f)/gdp/10}});
- return out
-}const hosted=true;
 function merge(payload){
  for(let key of ['eps','forward','cpi','bond','q','buffett','cape']){
  let next=payload[key],old=feed[key];
  if(!next||!/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<=old.date||Date.parse(next.date)>Date.now()+86400000)continue;
- if(!Object.keys(old).every(k=>k==='date'||(Number.isFinite(next[k])&&(['cpi','bond'].includes(key)?Math.abs(next[k])<50:next[k]>0))))continue;
+ // Keep reported trailing earnings through the next quarter before using an estimate.
+ if(key==='eps'&&next.provider==='Testfolio'&&!old.provider){
+  const end=Date.UTC(+old.date.slice(0,4),+old.date.slice(5,7)+3,0);
+  if(Date.parse(next.date)<=end)continue;
+ }
+ if(!Object.keys(base[key]).every(k=>k==='date'||(Number.isFinite(next[k])&&(['cpi','bond'].includes(key)?Math.abs(next[k])<50:next[k]>0))))continue;
  feed[key]=next
  }
  if(Array.isArray(payload.extra)&&payload.extra.length)extra=payload.extra.filter(row=>row[0]>20261218&&row[1]>500);
@@ -413,8 +366,8 @@ async function refresh(force=false){
  state='loading';pending=true;drawStatus();
  let check=Date.now()-macroTime>3600000||force;
  async function get(path){
- if(!hosted)return path==='market'?getMarket():fundamentals();
- return download('/api/'+path,true)
+ if(!hosted)return {};
+ return download('/api/'+path)
  }
  try{
  let report=await Promise.allSettled([get('market'),check?get('fundamentals'):Promise.resolve({})]);

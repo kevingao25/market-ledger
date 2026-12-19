@@ -1,1 +1,1 @@
-{"name":"market-ledger","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node test.mjs","test":"node test.mjs"}}
+{"name":"market-ledger","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node test.mjs","test":"node test.mjs"},"dependencies":{"unpdf":"3.1.0"}}

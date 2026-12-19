@@ -30,8 +30,9 @@ for(en of [false,true]){
 }
 merge({quote:{price:7400,prev:7301.33,source:'Yahoo',at:'2026-12-18T21:01:00Z',mode:'delay'}});assert.equal(feed.quote.price,7400);
 merge({quote:base.quote});assert.equal(feed.quote.price,7400);
-assert.equal(nyClose('2026-12-18'),'2026-12-18T21:00:00.000Z');
-assert.equal(nyClose('2026-07-16'),'2026-07-16T20:00:00.000Z');
+merge({eps:{date:'2026-12-15',val:295.48,provider:'Testfolio'}});
+assert.equal(feed.eps.val,307.20);
+
 `,context);
 const pkg=await import('./netlify/functions/market.mjs');
 const run=async path=>pkg.default(new Request('https://example.org/api/'+path));
@@ -46,6 +47,19 @@ global.fetch=async url=>{
 let data=await (await run('fundamentals')).json();
 assert.equal(data.q.ref,7651.54);assert.equal(data.q.date,'2026-09-30');assert.equal(data.buffett.val.toFixed(1),'236.8');assert.equal(data.eps.val,307.2);assert.equal(data.bond.val,4.98);assert.equal(data.forward.val,424.4);assert.ok(data.cape.val>193);assert.equal(data.cpi.val.toFixed(2),'3.68');
 assert.equal((await (await run('market')).json()).quote.price,7301.33);
+let month='12-18';
+global.fetch=async url=>{
+ if(url.includes('/data/SP500.txt'))return new Response('<tr><th scope="row">2026-06-30</th><td> 6450.00</td></tr> #2026-09-30| 7651.54 #2026-'+month+'|7301.33');
+ if(url.includes('testfol.io/charts/shiller-pe/'))return new Response('Latest estimate · Dec 18, 2026 37.80');
+ if(url.includes('testfol.io/charts/s-p-500-pe-ratio/'))return new Response('Latest estimate · Dec 18, 2026 23.77');
+ throw Error('provider unavailable');
+};
+const partial=await (await run('fundamentals')).json();
+assert.equal(partial.eps.provider,'Testfolio');
+assert.equal(partial.cape.date,'2026-12-18');
+assert.equal((await (await run('market')).json()).quote.at,'2026-12-18T21:00:00.000Z');
+month='10-02';
+assert.equal((await (await run('market')).json()).quote.at,'2026-10-02T20:00:00.000Z');
 global.fetch=async()=>{throw Error('offline')};
 assert.equal((await run('market')).status,503);assert.equal((await run('fundamentals')).status,503);
 assert.equal((await run('bogus')).status,404);

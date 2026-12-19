@@ -1,5 +1,5 @@
-async function download(url,json=false,key){
- const controller=new AbortController(),t=setTimeout(()=>controller.abort(),5500);
+async function download(url,json=false,key,timeout=5000){
+ const controller=new AbortController(),t=setTimeout(()=>controller.abort(),timeout);
  try{let r=await fetch(url,{signal:controller.signal,headers:key?{Authorization:'Bearer '+key}:{},redirect:key?'error':'follow'});
  if(!r.ok)throw Error('Feed '+r.status);
  return json?await r.json():await r.text()}finally{clearTimeout(t)}
@@ -28,10 +28,38 @@ function nyClose(d){
  return iso(+dt+(16-h)*36e5)
 }
 async function fred(id){
+ // FRED publishes a data table as well as the chart CSV. Long tables
+ // continue under "extra-rows" using a date|value format.
+ try {
+  const html=await download('https://fred.stlouisfed.org/data/'+id+'.txt',false,undefined,9000);
+  const table=new Map();
+  for(const [,date,val] of html.matchAll(/(\d{4}-\d\d-\d\d)<\/th>\s*<td[^>]*>\s*(-?[\d.]+)\s*<\/td>/gi))if(date>='2025-01-01'&&isFinite(+val))table.set(date,+val);
+  for(const [,date,val] of html.matchAll(/#(\d{4}-\d\d-\d\d)\|\s*(-?[\d.]+)/g))if(date>='2025-01-01'&&isFinite(+val))table.set(date,+val);
+  if(table.size)return Array.from(table).sort((a,b)=>a[0].localeCompare(b[0]));
+ }catch{}
  const x=await download('https://fred.stlouisfed.org/graph/fredgraph.csv?id='+id+'&cosd=2025-01-01');
  const arr=x.trim().split(/\r?\n/).map(s=>s.split(',')).filter(([d,n])=>/^\d{4}-\d\d-\d\d$/.test(d)&&n&&Number.isFinite(+n)).map(([d,n])=>[d,+n]);
  if(!arr.length)throw Error('No observations');
  return arr
+}
+async function weeklyPE(){
+ const friday=new Date();
+ friday.setUTCDate(friday.getUTCDate()-(friday.getUTCDay()+2)%7);
+ const report=iso(friday).slice(0,10);
+ const code=report.slice(5,7)+report.slice(8)+report.slice(2,4);
+ const url='https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_'+code+'.pdf';
+ const response=await fetch(url,{signal:AbortSignal.timeout(7000)});
+ if(!response.ok||!response.headers.get('content-type')?.includes('pdf'))return;
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes.length>8000000)return;
+ const {getDocumentProxy}=await import('unpdf');
+ const pdf=await getDocumentProxy(bytes);
+ try{
+  const first=(await (await pdf.getPage(1)).getTextContent()).items.map(i=>i.str).join('').replace(/\s+/g,' ');
+  const pe=Number(first.match(/forward 12.month P\/E ratio for the S&P 500 is ([0-9]+\.[0-9]+)/i)?.[1]);
+  const label=friday.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  if(first.includes(label)&&pe>4&&pe<100)return {report,pe}
+ }finally{await pdf.cleanup()}
 }
 function flat(s){return s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>|&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')}
 function usDate(s){const d=Date.parse(s+' 12:00 UTC');if(!isFinite(d)||d>Date.now()+86400000)throw Error();return iso(d).slice(0,10)}
@@ -52,8 +80,31 @@ async function fundamentals(){
  let m=s.match(/market close on ([a-z]+\s+\d{1,2}, \d{4}).{0,280}?forward 12-month earnings of \$([\d.]+) per share/i);
  if(m&&+m[2]>50&&+m[2]<2000)out.forward={date:usDate(m[1]),val:+m[2]}
  })());
+ const alternative={};
+ for(const [key,slug] of [['cape','shiller-pe'],['eps','s-p-500-pe-ratio']]){
+  tasks.push((async()=>{
+   const raw=flat(await download('https://testfol.io/charts/'+slug+'/table/by-month'));
+   const m=raw.match(/Latest estimate\s*·\s*([A-Za-z]+ \d{1,2}, \d{4})\s+([\d.]+)/);
+   if(m&&+m[2]>4&&+m[2]<160)alternative[key]={date:usDate(m[1]),ratio:+m[2]};
+  })());
+ }
+ tasks.push(weeklyPE().then(r=>alternative.fact=r));
  await Promise.allSettled(tasks);
  let {SP500:sp,DGS10:rates,CPIAUCNS:c}=values;
+ if(sp){
+  for(const key of ['cape','eps']){
+   const estimate=alternative[key];
+   if(!estimate||out[key])continue;
+   const ref=sp.find(([d])=>d===estimate.date);
+   if(ref)out[key]={date:ref[0],val:ref[1]/estimate.ratio,provider:'Testfolio'};
+  }
+  const fact=alternative.fact;
+  if(fact){
+   const prior=sp.findLast(([d])=>d<fact.report);
+   if(prior&&Date.parse(fact.report)-Date.parse(prior[0])<=4*86400000&&(!out.forward||prior[0]>=out.forward.date))
+    out.forward={date:prior[0],val:prior[1]/fact.pe,provider:'FactSet',report:fact.report};
+  }
+ }
  if(sp)out.extra=sp.filter(([d])=>d>'2026-12-18').map(([d,p])=>[+d.replaceAll('-',''),p]);
  if(rates){let [date,val]=rates.at(-1);out.bond={date,val}}
  if(c){let [date,num]=c.at(-1),prior=c.find(row=>row[0]===(+date.slice(0,4)-1)+date.slice(4));if(prior)out.cpi={date,val:100*(num/prior[1]-1)}}

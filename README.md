@@ -1,5 +1,7 @@
 # Market Ledger
 
+[Open the live dashboard](https://market-ledger-spx.netlify.app/)
+
 Compare US stock valuations with 10, 20 or 30 years of quarterly observations. The dashboard works in English and Simplified Chinese. Each of the five indicators has an interactive chart and implied S&P 500 levels at the 5th, 50th and 95th percentiles.
 
 ## Reading the dashboard
@@ -18,7 +20,7 @@ The headline percentile is the median of five historical ranks. Each implied lev
 
 ## Run and deploy
 
-Use Node.js 22 or newer. Run `npm test` for offline checks or `netlify dev` with the Netlify CLI to serve the dashboard and its data routes together. The offline tests use fixtures for the remote sources.
+Use Node.js 22 or newer and install dependencies with `npm ci`. Run `npm test` for offline checks or `netlify dev` with the Netlify CLI to serve the dashboard and its data routes together. The offline tests use fixtures for the remote sources.
 
 Netlify reads `netlify.toml`, runs `npm run build`, publishes `public/` and deploys the function in `netlify/functions/`. Verify both `/api/market` and `/api/fundamentals` after deployment. A static server alone can display the saved snapshot.
 
@@ -27,7 +29,7 @@ Netlify reads `netlify.toml`, runs `npm run build`, publishes `public/` and depl
 The active page checks for price updates every minute and fundamentals hourly. Each input retains its last valid date. The Methods panel lists sources and timestamps.
 
 - Quotes use Yahoo Finance with a FRED closing-price fallback. The optional Massive feed requires an entitled I:SPX subscription. Keep `MASSIVE_API_KEY` in the server environment. Only recent open-session quotes explicitly identified as real time receive a live label.
-- FRED supplies rates, CPI, balance sheets and market capitalization inputs. GuruFocus, YCharts and StreetStats supply earnings inputs on a best-effort basis. Provider changes and rate limits may delay updates.
+- FRED supplies rates, CPI, balance sheets and market capitalization inputs through its public tables and CSV files. GuruFocus, YCharts and StreetStats supply earnings inputs on a best-effort basis. When available, Testfolio multiples are paired with same-day index closes to estimate real and trailing earnings. The FactSet Earnings Insight weekly forward P/E uses the previous trading close. An asterisk identifies these estimates. If a source is missing or older than the saved value, the dashboard keeps its dated value. Provider changes and rate limits may delay updates.
 - The included price snapshot is dated December 18, 2026. Historical reference data cover 1996 Q4 through 2026 Q3. The final field of each history row is the negative earnings yield spread. When adding a quarter, update the sample labels and regression tests alongside the reference data.
 
 For research use. Source data remain subject to their providers’ terms.
