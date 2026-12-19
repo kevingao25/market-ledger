@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+let code=fs.readFileSync('public/index.html','utf8').split('<script>')[1].split('</script>')[0];
+const elements={};
+function element(){return {style:{},clientWidth:720,clientHeight:210,querySelectorAll(){return []},querySelector(){return element()},setAttribute(){},addEventListener(){},select(){},showModal(){this.open=true},close(){this.open=false}}}
+let context=vm.createContext({Date,Intl,console,Number,assert,AbortController,window:{addEventListener(){}},document:{documentElement:{},addEventListener(){},getElementById(k){return elements[k]??=element()}},location:{protocol:'https:'},setInterval(){},setTimeout,clearTimeout,fetch:async()=>{throw Error('offline')}});
+vm.runInContext(code.replace('const hosted=true','const hosted=false')+`
+assert.equal(historyData.length,120);assert.equal(result.rank.toFixed(1),'89.2');assert.deepEqual(result.levels.map(Math.round).join(), '3879,5349,7982');
+for(en of [false,true]){
+ menu();render();help();$('dialog').close();
+ assert.ok($('copy').innerHTML.includes(en?'Source dates':'各项数据'));
+ expanded=new Set([0,1,2,3,4]);
+ for(years of [10,20,30]){
+ render();
+ assert.equal(($('table').innerHTML.match(/class="spark"/g)||[]).length,5);
+ if(en)assert.ok(!/[一-龥]/.test($('table').innerHTML+$('overview').innerHTML+$('copy').innerHTML));
+ for(let width of [282,365,550,850]){
+ for(let i=-1;i<5;i++){
+ let el=$(i<0?'mainChart':'g'+i);el.clientWidth=width;chart(i);
+ assert.ok(!/NaN|undefined|Infinity/.test(el.innerHTML));assert.ok(el.innerHTML.includes('P95'));assert.ok(el.innerHTML.includes('P5 '));assert.ok(el.innerHTML.includes('P50'))
+ }
+ }
+ for(let p of [3200,7301.33,12000]){
+ let c=calc(p,years);
+ c.metrics.forEach((m,i)=>{assert.ok(Math.abs(imply(i,m.v)-p)<.001);m.levels.forEach((k,j)=>assert.ok(Math.abs(calc(k,years).metrics[i].rank-[5,50,95][j])<.01))})
+ }
+ }
+ $('simulate').onclick();$('slider').oninput({target:{value:'4200'}});assert.ok($('price').innerHTML.includes('4,200.00'));$('reset').onclick();$('simulate').onclick();
+}
+merge({quote:{price:7400,prev:7301.33,source:'Yahoo',at:'2026-12-18T21:01:00Z',mode:'delay'}});assert.equal(feed.quote.price,7400);
+merge({quote:base.quote});assert.equal(feed.quote.price,7400);
+assert.equal(nyClose('2026-12-18'),'2026-12-18T21:00:00.000Z');
+assert.equal(nyClose('2026-07-16'),'2026-07-16T20:00:00.000Z');
+`,context);
+const pkg=await import('./netlify/functions/market.mjs');
+const run=async path=>pkg.default(new Request('https://example.org/api/'+path));
+const fixture={SP500:'2026-09-30,7651.54\n2026-12-17,7196.60\n2026-12-18,7301.33',DGS10:'2026-12-18,4.98',CPIAUCNS:'2025-11-01,324.122\n2026-11-01,336.040',NCBEILQ027S:84181482,TLBSNNCB:33189435,TABSNNCB:73641623,BOGZ1LM883164115Q:94690281,BOGZ1LM564090005Q:16149621,BOGZ1LM554090005Q:252539,GDP:33060};
+global.fetch=async url=>{
+ if(url.includes('gurufocus'))return new Response('Shiller PE: 37.8 S&P 500: 7,301.33 as of December 18, 2026');
+ if(url.includes('ycharts'))return new Response('307.20 USD for Q3 2026');
+ if(url.includes('streetstats'))return new Response('As of market close on December 17, 2026, the S&P 500 is trading at 7193.92. The forward P/E ratio is 16.95, based on estimated forward 12-month earnings of $424.40 per share');
+ if(url.includes('yahoo'))return Response.json({chart:{result:[{meta:{symbol:'^GSPC',regularMarketPrice:7301.33,regularMarketTime:Date.parse('2026-12-18T21:00Z')/1000},indicators:{quote:[{close:[7196.60,7301.33]}]}}]}});
+ let id=new URL(url).searchParams.get('id'),v=fixture[id];return new Response(typeof v==='number'?'2026-07-01,'+v:v)
+}
+let data=await (await run('fundamentals')).json();
+assert.equal(data.q.ref,7651.54);assert.equal(data.q.date,'2026-09-30');assert.equal(data.buffett.val.toFixed(1),'236.8');assert.equal(data.eps.val,307.2);assert.equal(data.bond.val,4.98);assert.equal(data.forward.val,424.4);assert.ok(data.cape.val>193);assert.equal(data.cpi.val.toFixed(2),'3.68');
+assert.equal((await (await run('market')).json()).quote.price,7301.33);
+global.fetch=async()=>{throw Error('offline')};
+assert.equal((await run('market')).status,503);assert.equal((await run('fundamentals')).status,503);
+assert.equal((await run('bogus')).status,404);
+console.log('PASS: two languages, all six charts, three windows, pricing, scenarios, quote fallback and mocked data adapters');
