@@ -66,8 +66,8 @@ function usDate(s){const d=Date.parse(s+' 12:00 UTC');if(!isFinite(d)||d>Date.no
 // Cache only validated FRED observations between warm invocations.
 // Limit connections to a single provider and retry only failed inputs.
 const observations=new Map();
-async function loadSeries(names,values){
- const queue=names.slice(),deadline=Date.now()+15000;
+async function loadSeries(names,values,deadline){
+ const queue=names.slice();
  async function worker(){
   while(queue.length&&Date.now()<deadline){
    const id=queue.shift(),old=observations.get(id);
@@ -82,12 +82,39 @@ async function loadSeries(names,values){
  }
  let timer;
  try{
-  await Promise.race([Promise.all(Array.from({length:3},worker)),new Promise(resolve=>{timer=setTimeout(resolve,15500)})]);
+  await Promise.race([Promise.all(Array.from({length:4},worker)),new Promise(resolve=>{timer=setTimeout(resolve,Math.max(0,deadline-Date.now()))})]);
  }finally{clearTimeout(timer)}
+}
+async function financialAccounts(table,series,values){
+ // Z.1 HTML tables use billions. Convert to the millions used by FRED.
+ const raw=await download('https://www.federalreserve.gov/releases/z1/current/html/'+table+'.htm',false,undefined,7000);
+ const rows=(raw.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)||[]).map(row=>flat(row).trim());
+ const header=rows.find(row=>row.includes('Series')&&row.includes(':Q'));
+ if(!header)return;
+ const dates=Array.from(header.matchAll(/(\d{4}):Q([1-4])/g),([,year,q])=>iso(Date.UTC(+year,(+q-1)*3,1)).slice(0,10));
+ if(!dates.length)return;
+ for(const [code,id] of Object.entries(series)){
+  const row=rows.find(row=>row.includes(code));
+  if(!row)continue;
+  const nums=row.split(code)[1].trim().split(/\s+/).slice(-dates.length);
+  if(nums.length!==dates.length)continue;
+  const data=dates.map((d,i)=>[d,Math.round(Number(nums[i].replaceAll(',',''))*1000)]).filter(([,n])=>Number.isFinite(n)&&n>0);
+  if(data.length)values[id]=data;
+ }
 }
 async function fundamentals(){
  const out={},names=['SP500','DGS10','CPIAUCNS','NCBEILQ027S','TLBSNNCB','TABSNNCB','BOGZ1LM883164115Q','BOGZ1LM564090005Q','BOGZ1LM554090005Q','GDP'],values={};
- const tasks=[loadSeries(names,values)];
+ const quarterly=names.slice(3,9),deadline=Date.now()+15500;
+ const tasks=[
+  loadSeries(['SP500','GDP','DGS10','CPIAUCNS'],values,deadline),
+  (async()=>{
+   await Promise.allSettled([
+    financialAccounts('S11_1_b',{LM103164105:'NCBEILQ027S',FL104190005:'TLBSNNCB',FL102000005:'TABSNNCB'},values),
+    financialAccounts('F51_1_s',{LM883164115:'BOGZ1LM883164115Q',LM564090005:'BOGZ1LM564090005Q',LM554090005:'BOGZ1LM554090005Q'},values)
+   ]);
+   await loadSeries(quarterly.filter(id=>!values[id]),values,deadline);
+  })()
+ ];
  tasks.push((async()=>{
  let s=flat(await download('https://www.gurufocus.com/shiller-PE.php'));
  let dt=s.match(/as of ([A-Z][a-z]+ \d{1,2}, \d{4})/i)||s.match(/Date:\s*\w+,\s*(\d{1,2} \w+ \d{4})/i);
@@ -105,7 +132,7 @@ async function fundamentals(){
  const alternative={};
  for(const [key,slug] of [['cape','shiller-pe'],['eps','s-p-500-pe-ratio']]){
   tasks.push((async()=>{
-   const raw=flat(await download('https://testfol.io/charts/'+slug+'/table/by-month'));
+   const raw=flat(await download('https://testfol.io/charts/'+slug+'/table/by-month',false,undefined,9500));
    const m=raw.match(/Latest estimate\s*·\s*([A-Za-z]+ \d{1,2}, \d{4})\s+([\d.]+)/);
    if(m&&+m[2]>4&&+m[2]<160)alternative[key]={date:usDate(m[1]),ratio:+m[2]};
   })());
