@@ -11,7 +11,7 @@ button:hover,a:hover{color:var(--blue)}
 button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 p,h1,h2,h3,figure{margin:0}
 a{color:var(--blue);text-underline-offset:4px}
-.flex,header,nav,.brand,.pair,.status,.priceLine,.heading,.controls,.scenario,footer,.statline{display:flex;align-items:center}
+header,nav,.brand,.pair,.status,.heading,.controls,footer,
 header,.pair,.heading,footer{justify-content:space-between}
 header{border-bottom:2px solid var(--ink);padding:22px 0 17px;gap:12px}
 .brand{gap:10px;font:700 1.95rem/1 var(--roman);letter-spacing:-.055em;white-space:nowrap}
@@ -21,7 +21,7 @@ nav,.controls{gap:23px;font-size:.9rem}
 .lang button[aria-pressed=true]{font-weight:650;color:var(--blue)}
 .lang i{height:13px;border-left:1px solid #aeb6bd}
 .ico{width:17px;height:17px;flex:none}
-.kicker,.status,.caption,.intro,footer,.muted{color:var(--mute)}
+.kicker,.status,footer,.muted{color:var(--mute)}
 .kicker{font-size:.86rem;font-weight:550;letter-spacing:.04em}
 html[lang=en] .kicker{font:600 .76rem/1.55 var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .status{gap:9px;font: .8rem/1.4 var(--mono);padding:12px 0;flex-wrap:wrap}
@@ -31,33 +31,7 @@ html[lang=en] .kicker{font:600 .76rem/1.55 var(--sans);letter-spacing:.1em;text-
 .status .cut{color:#aab1b5}
 .refresh.busy svg{animation:spin 1.5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero{display:grid;grid-template-columns:31% 1fr;gap:3.8%;padding:19px 0 29px;align-items:stretch;border-bottom:1px solid var(--ink)}
-.overview{border-right:1px solid var(--line);padding:0 10% 0 0;display:flex;flex-direction:column;justify-content:space-between}
-h1{font:600 1.15rem/1.35 var(--sans);letter-spacing:-.02em}
-html[lang=en] h1{font:600 1.32rem/1.2 var(--roman)}
-.basis{font-size:.81rem;color:var(--blue);gap:5px;margin:5px 0 0;line-height:1.45;align-self:flex-start}
-.basis .ico{width:15px;height:15px}
-.weights th{text-align:left;font-weight:600}
-.weights th:not(:first-child),.weights td:not(:first-child){text-align:right}
-.big{font:400 clamp(5.4rem,8.3vw,7.9rem)/.94 var(--roman);letter-spacing:-.075em;margin:12px 0 8px;color:#131a22}
-.big sup{font:400 .38em var(--roman);letter-spacing:-.06em;vertical-align:top;position:relative;top:.21em;margin-left:.13em}
-.rate{font:600 1.52rem/1.3 var(--roman);letter-spacing:-.03em}
 .hot{color:var(--red)}.cold{color:var(--jade)}.blue{color:var(--blue)}
-.intro{margin-top:7px;font-size:.94rem;line-height:1.6}
-.ruler{margin:25px 0 0}
-.ticks{position:relative;height:20px;display:flex;align-items:flex-end;justify-content:space-between}
-.ticks span{width:1px;height:10px;background:#b2bdc5}
-.ticks span:nth-child(10n+1){height:18px;background:#6d7783}
-.ticks b{position:absolute;bottom:-1px;height:26px;width:3px;transform:translateX(-50%);background:currentColor}
-.ticks b:before{content:"";position:absolute;left:-3px;top:-4px;border:5px solid transparent;border-top-color:currentColor}
-.ruler .pair{font: .77rem var(--mono);margin-top:7px}
-.market{min-width:0;display:flex;flex-direction:column}
-.priceLine{gap:12px;flex-wrap:wrap;margin:3px 0 6px}
-.price{font-size:2rem;line-height:1.15;font-weight:550;letter-spacing:-.05em}
-.move{font-size:.88rem;font-weight:550}
-.range{display:flex;gap:18px}
-.range button{font-size:.84rem;color:var(--mute);border-bottom:2px solid transparent;padding:3px 0}
-.range button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:650}
 .graph{position:relative;min-width:0;min-height:210px;flex:1;touch-action:pan-y}
 .graph svg{display:block;position:absolute;inset:0;overflow:visible}
 .tooltip{position:absolute;pointer-events:none;background:var(--ink);color:white;font-size:.88rem;line-height:1.5;padding:7px 12px;white-space:nowrap;z-index:2;border-radius:3px}
@@ -77,7 +51,7 @@ select{background:transparent;border:0;appearance:none;padding:4px 20px 4px 0;co
 .line:hover,.line[aria-expanded=true]{background:#f1f5fa;color:var(--ink);box-shadow:10px 0 #f1f5fa,-10px 0 #f1f5fa}
 .entry+.entry{border-top:1px solid var(--line)}
 .name{font-weight:600;letter-spacing:-.02em}
-.line small,.note,.source,.caption{font-size:.78rem;color:var(--mute);line-height:1.55;font-weight:400}
+.line small,.source{font-size:.78rem;color:var(--mute);line-height:1.55;font-weight:400}
 .line small{display:block;margin-top:2px}
 .line .num,.pct{white-space:nowrap;font-size:1.04rem;letter-spacing:-.02em;font-weight:530}
 .line .pct{font-weight:630}
@@ -90,13 +64,9 @@ select{background:transparent;border:0;appearance:none;padding:4px 20px 4px 0;co
 .detail h3{font:600 1.18rem/1.35 var(--roman);letter-spacing:-.01em}
 .detail p{line-height:1.7;color:#394854;font-size:.94rem;margin:9px 0}
 .source a{margin:0 10px 0 0;display:inline-block}
-.statline{flex-wrap:wrap;gap:8px 18px;font-size:.84rem;margin:7px 0}
+
 footer{padding:16px 0 32px;font-size:.8rem;gap:14px;flex-wrap:wrap}
 footer button{color:var(--blue)}
-.scenario{background:#e9f0ff;padding:13px 16px;gap:15px;font-size:.9rem;flex-wrap:wrap;margin:5px 0 10px}
-.scenario input[type=number]{width:105px;border:1px solid #bcc8d9;padding:4px;background:white}
-.scenario input[type=range]{accent-color:var(--blue);flex:1;min-width:100px}
-.scenario button{color:var(--blue)}
 dialog{width:min(640px,94vw);border:0;border-top:4px solid var(--blue);background:var(--paper);max-height:85vh;color:var(--ink);padding:0}
 dialog::backdrop{background:#10213970;backdrop-filter:blur(3px)}
 dialog .pair{padding:22px 24px 15px;position:sticky;top:0;border-bottom:1px solid var(--line);background:var(--paper)}
@@ -111,27 +81,35 @@ dialog button{width:32px;height:32px}
 @media(max-width:1000px){
 main,header{width:94%}.grid{gap:12px;grid-template-columns:1.46fr 1.04fr .86fr .9fr 1fr .9fr 1fr 19px}
 .line .num,.line .pct,.name{font-size:.96rem}
-.hero{gap:3%;grid-template-columns:32% 1fr}.overview{padding-right:8%}
-.rate{font-size:1.35rem}.intro{font-size:.88rem}.th{font-size:.76rem}
 .brand{font-size:1.72rem}.brand svg{width:32px}
-nav{gap:17px}.controls{gap:14px}.big{font-size:5.4rem}
+
 }
+h1{font:650 1.85rem/1.2 var(--roman);letter-spacing:-.035em}
+.status{padding:14px 0 0;letter-spacing:-.015em}
+.status strong{font:600 .9rem var(--sans);color:var(--ink);margin-right:6px;white-space:nowrap}
+.heading{padding:31px 0 19px}
+.th{min-height:44px;border-top:1px solid var(--ink)}
+.line{min-height:84px}
+.pct{display:flex;flex-direction:column;align-items:end;gap:7px}
+.scale{width:90%;max-width:86px;height:3px;background:#dfe5eb;display:block;position:relative}
+.scale::before{content:"";display:block;height:100%;width:var(--rank);background:currentColor}
+.scale::after{content:"";position:absolute;top:-2px;height:7px;width:1px;left:50%;background:var(--paper)}
+.controls{color:var(--ink)}
+.copy td{padding:10px 0}
+.copy td:nth-child(2){text-align:center}
+.copy p{font-size:.85rem;margin:14px 0 0}
+@media(max-width:1000px){.line{min-height:76px}.controls{gap:14px}.th{font-size:.76rem}}
 @media(max-width:850px){
+
 .line{min-height:68px}.line small{font-size:.74rem}.line .num,.line .pct,.name{font-size:.9rem}
 .grid{gap:8px;grid-template-columns:1.4fr .88fr 1fr .82fr 1fr .88fr 1fr 17px}
 .th{font-size:.75rem}.detail{grid-template-columns:1fr;gap:12px}
-.big{font-size:4.9rem}.heading{padding:19px 0 13px}h2{font-size:1.37rem}.price{font-size:1.7rem}.range{gap:13px}
-.hero{padding:12px 0 22px}.ruler{margin-top:19px}.status{font-size:.76rem}.graph{min-height:183px}
-.controls{font-size:.82rem}.intro{margin-top:5px}.rate{font-size:1.23rem}html[lang=en] h1{font-size:1.14rem}
+
+.heading{padding:19px 0 13px}h1{font-size:1.45rem}.status{font-size:.76rem}.controls{font-size:.82rem}
 }
+
 @media(max-width:705px){
 header{padding:16px 0 13px}nav{font-size:.82rem;gap:14px}.brand{font-size:1.42rem;gap:6px}.brand svg{width:26px;height:27px}.lang{font-size:.81rem;gap:6px}
-nav .ico{display:none}
-.hero{grid-template-columns:1fr;gap:20px;padding-top:7px}
-.overview{border:0;border-bottom:1px solid var(--line);padding:0 0 18px;display:grid;grid-template-columns:42% 1fr;align-items:center;gap:0 18px}
-.basis{grid-column:1/-1;font-size:.77rem;justify-self:start}
-h1,html[lang=en] h1{grid-column:1/-1;font-size:1.03rem}.big{font-size:clamp(3.8rem,13vw,5.25rem);margin:10px 0 0}
-.rate{font-size:1.28rem}.intro{font-size:.86rem;line-height:1.45}.ruler{grid-column:1/-1;margin-top:10px}.ruler .pair{font-size:.75rem}
 .status{font-size:.73rem;gap:5px}.heading{gap:9px}.controls{gap:12px}.controls .ico{width:15px}
 .th{display:none}.table{border-top:1px solid var(--line)}.mobile{display:block!important}
 .grid.line{grid-template-columns:1fr 1fr 1fr;gap:14px 7px;position:relative;padding:14px 0}
@@ -142,27 +120,36 @@ h1,html[lang=en] h1{grid-column:1/-1;font-size:1.03rem}.big{font-size:clamp(3.8r
 .line .mobile{font:400 .76rem/1.4 var(--sans);color:var(--mute);margin-bottom:2px}
 .line .num:nth-child(3) .mobile,.line .pct .mobile{display:inline!important;margin-right:6px}
 .detail{padding:17px 0}.graph{min-height:196px}
-.scenario{gap:9px;font-size:.85rem}.scenario input[type=range]{order:5;flex-basis:100%}
+
+.pct{display:block}.scale{display:none}
+.line .num:nth-child(3){grid-column:1/3;justify-self:start}
+.line .pct{grid-column:2/4;justify-self:end}
+.line .num:nth-child(5) .mobile{color:var(--jade)}
+.line .num:nth-child(7) .mobile{color:var(--red)}
+.copy{padding:4px 14px 20px}.copy table{font-size:.76rem}.copy td{padding:9px 3px}
+.status strong{font-size:.79rem}
+.detail .graph{height:196px}.detail{gap:14px}
+.detail h3{font-size:1.06rem}.detail p{font-size:.86rem;margin:4px 0}
 }
+
 @media(max-width:510px){
 main,header{width:92%}.brand{font-size:1.26rem}.brand svg{width:23px}nav{gap:12px;font-size:.78rem}.lang{font-size:.78rem}.wide{display:none}
 .controls{font-size:.8rem;gap:10px}.controls button{gap:4px}.controls button .ico{display:none}
-.heading h2{font-size:1.24rem}.kicker{font-size:.8rem}.range{gap:11px}.price{font-size:1.65rem}.priceLine{gap:10px}
-.intro{font-size:.81rem}.rate{font-size:1.12rem}.ruler .pair{font-size:.74rem}.status{font-size:.73rem}
+
+h1{font-size:1.24rem}.kicker{font-size:.8rem}
+.status{font: .73rem/1.5 var(--sans);gap:6px}
+.status strong{margin:0}.cut{display:none}
+.status button{padding:2px}.heading{padding:23px 0 13px}
+.line{padding:12px 0}.grid.line{gap:9px 7px}
 }
-@media(max-width:390px){.brand svg{display:none}.range{gap:8px}.controls{gap:9px}.heading h2{font-size:1.1rem}.controls,.range button{font-size:.75rem}nav{gap:8px}.status{gap:4px}.overview{gap:0 12px}.big{font-size:3.35rem}.lang{gap:4px}}
+@media(max-width:390px){.controls{gap:8px;font-size:.76rem}h1{font-size:1.12rem}nav{gap:8px}.status{gap:4px}.copy table{font-size:.71rem}.status strong{width:100%}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="brand"><svg viewBox="0 0 42 34" fill="none" aria-hidden="true"><path d="M1 30 14 6l6 10L27 3h7L20 29l-6-10-6 11Z" fill="currentColor"/><path d="M24 30 38 4h4L28 30Z" fill="currentColor"/></svg>Market Ledger</div><nav id="nav"></nav></header>
 <main>
 <div class="status" id="status" role="status"></div>
-<div id="scenario" class="scenario" hidden><label id="simLabel" for="target"></label><input id="target" type="number" min="1000" max="20000" step=".01"><input id="slider" type="range" min="1000" max="20000" step="1"><span id="delta"></span><button id="reset"></button></div>
-<section class="hero">
-<div class="overview" id="overview"></div>
-<div class="market"><div class="pair"><span id="ticker" class="kicker"></span><div class="range" id="ranges"></div></div>
-<div class="priceLine" id="price"></div><figure id="mainChart" class="graph" tabindex="0" role="img"></figure></div>
-</section>
-<div class="heading"><h2 id="indTitle"></h2><div class="controls" id="controls"></div></div>
+<div class="heading"><h1 id="indTitle"></h1><div class="controls" id="controls"></div></div>
 <section class="table" id="table"></section>
 <footer id="foot"></footer>
 </main>
@@ -170,49 +157,25 @@ main,header{width:92%}.brand{font-size:1.26rem}.brand svg{width:23px}nav{gap:12p
 <script src="./reference.js"></script>
 <script src="./valuation.js"></script>
 <script>
-const historyData=panel.history.slice(27);
-const quotes=[[20161223,2263.79],[20161230,2238.83],[20170106,2276.98],[20170113,2274.64],[20170120,2271.31],[20170127,2294.69],[20170203,2297.42],[20170210,2316.1],[20170217,2351.16],[20170224,2367.34],[20170303,2383.12],[20170310,2372.6],[20170317,2378.25],[20170324,2343.98],[20170331,2362.72],[20170407,2355.54],[20170413,2328.95],[20170421,2348.69],[20170428,2384.2],[20170505,2399.29],[20170512,2390.9],[20170519,2381.73],[20170526,2415.82],[20170602,2439.07],[20170609,2431.77],[20170616,2433.15],[20170623,2438.3],[20170630,2423.41],[20170707,2425.18],[20170714,2459.27],[20170721,2472.54],[20170728,2472.1],[20170804,2476.83],[20170811,2441.32],[20170818,2425.55],[20170825,2443.05],[20170901,2476.55],[20170908,2461.43],[20170915,2500.23],[20170922,2502.22],[20170929,2519.36],[20171006,2549.33],[20171013,2553.17],[20171020,2575.21],[20171027,2581.07],[20171103,2587.84],[20171110,2582.3],[20171117,2578.85],[20171124,2602.42],[20171201,2642.22],[20171208,2651.5],[20171215,2675.81],[20171222,2683.34],[20171229,2673.61],[20180105,2743.15],[20180112,2786.24],[20180119,2810.3],[20180126,2872.87],[20180202,2762.13],[20180209,2619.55],[20180216,2732.22],[20180223,2747.3],[20180302,2691.25],[20180309,2786.57],[20180316,2752.01],[20180323,2588.26],[20180329,2640.87],[20180406,2604.47],[20180413,2656.3],[20180420,2670.14],[20180427,2669.91],[20180504,2663.42],[20180511,2727.72],[20180518,2712.97],[20180525,2721.33],[20180601,2734.62],[20180608,2779.03],[20180615,2779.66],[20180622,2754.88],[20180629,2718.37],[20180706,2759.82],[20180713,2801.31],[20180720,2801.83],[20180727,2818.82],[20180803,2840.35],[20180810,2833.28],[20180817,2850.13],[20180824,2874.69],[20180831,2901.52],[20180907,2871.68],[20180914,2904.98],[20180921,2929.67],[20180928,2913.98],[20181005,2885.57],[20181012,2767.13],[20181019,2767.78],[20181026,2658.69],[20181102,2723.06],[20181109,2781.01],[20181116,2736.27],[20181123,2632.56],[20181130,2760.17],[20181207,2633.08],[20181214,2599.95],[20181221,2416.62],[20181228,2485.74],[20190104,2531.94],[20190111,2596.26],[20190118,2670.71],[20190125,2664.76],[20190201,2706.53],[20190208,2707.88],[20190215,2775.6],[20190222,2792.67],[20190301,2803.69],[20190308,2743.07],[20190315,2822.48],[20190322,2800.71],[20190329,2834.4],[20190405,2892.74],[20190412,2907.41],[20190418,2905.03],[20190426,2939.88],[20190503,2945.64],[20190510,2881.4],[20190517,2859.53],[20190524,2826.06],[20190531,2752.06],[20190607,2873.34],[20190614,2886.98],[20190621,2950.46],[20190628,2941.76],[20190705,2990.41],[20190712,3013.77],[20190719,2976.61],[20190726,3025.86],[20190802,2932.05],[20190809,2918.65],[20190816,2888.68],[20190823,2847.11],[20190830,2926.46],[20190906,2978.71],[20190913,3007.39],[20190920,2992.07],[20190927,2961.79],[20191004,2952.01],[20191011,2970.27],[20191018,2986.2],[20191025,3022.55],[20191101,3066.91],[20191108,3093.08],[20191115,3120.46],[20191122,3110.29],[20191129,3140.98],[20191206,3145.91],[20191213,3168.8],[20191220,3221.22],[20191227,3240.02],[20200103,3234.85],[20200110,3265.35],[20200117,3329.62],[20200124,3295.47],[20200131,3225.52],[20200207,3327.71],[20200214,3380.16],[20200221,3337.75],[20200228,2954.22],[20200306,2972.37],[20200313,2711.02],[20200320,2304.92],[20200327,2541.47],[20200403,2488.65],[20200409,2789.82],[20200417,2874.56],[20200424,2836.74],[20200501,2830.71],[20200508,2929.8],[20200515,2863.7],[20200522,2955.45],[20200529,3044.31],[20200605,3193.93],[20200612,3041.31],[20200619,3097.74],[20200626,3009.05],[20200702,3130.01],[20200710,3185.04],[20200717,3224.73],[20200724,3215.63],[20200731,3271.12],[20200807,3351.28],[20200814,3372.85],[20200821,3397.16],[20200828,3508.01],[20200904,3426.96],[20200911,3340.97],[20200918,3319.47],[20200925,3298.46],[20201002,3348.44],[20201009,3477.13],[20201016,3483.81],[20201023,3465.39],[20201030,3269.96],[20201106,3509.44],[20201113,3585.15],[20201120,3557.54],[20201127,3638.35],[20201204,3699.12],[20201211,3663.46],[20201218,3709.41],[20201224,3703.06],[20201231,3756.07],[20210108,3824.68],[20210115,3768.25],[20210122,3841.47],[20210129,3714.24],[20210205,3886.83],[20210212,3934.83],[20210219,3906.71],[20210226,3811.15],[20210305,3841.94],[20210312,3943.34],[20210319,3913.1],[20210326,3974.54],[20210401,4019.87],[20210409,4128.8],[20210416,4185.47],[20210423,4180.17],[20210430,4181.17],[20210507,4232.6],[20210514,4173.85],[20210521,4155.86],[20210528,4204.11],[20210604,4229.89],[20210611,4247.44],[20210618,4166.45],[20210625,4280.7],[20210702,4352.34],[20210709,4369.55],[20210716,4327.16],[20210723,4411.79],[20210730,4395.26],[20210806,4436.52],[20210813,4468],[20210820,4441.67],[20210827,4509.37],[20210903,4535.43],[20210910,4458.58],[20210917,4432.99],[20210924,4455.48],[20211001,4357.04],[20211008,4391.34],[20211015,4471.37],[20211022,4544.9],[20211029,4605.38],[20211105,4697.53],[20211112,4682.85],[20211119,4697.96],[20211126,4594.62],[20211203,4538.43],[20211210,4712.02],[20211217,4620.64],[20211223,4725.79],[20211231,4766.18],[20220107,4677.03],[20220114,4662.85],[20220121,4397.94],[20220128,4431.85],[20220204,4500.53],[20220211,4418.64],[20220218,4348.87],[20220225,4384.65],[20220304,4328.87],[20220311,4204.31],[20220318,4463.12],[20220325,4543.06],[20220401,4545.86],[20220408,4488.28],[20220414,4392.59],[20220422,4271.78],[20220429,4131.93],[20220506,4123.34],[20220513,4023.89],[20220520,3901.36],[20220527,4158.24],[20220603,4108.54],[20220610,3900.86],[20220617,3674.84],[20220624,3911.74],[20220701,3825.33],[20220708,3899.38],[20220715,3863.16],[20220722,3961.63],[20220729,4130.29],[20220805,4145.19],[20220812,4280.15],[20220819,4228.48],[20220826,4057.66],[20220902,3924.26],[20220909,4067.36],[20220916,3873.33],[20220923,3693.23],[20220930,3585.62],[20221007,3639.66],[20221014,3583.07],[20221021,3752.75],[20221028,3901.06],[20221104,3770.55],[20221111,3992.93],[20221118,3965.34],[20221125,4026.12],[20221202,4071.7],[20221209,3934.38],[20221216,3852.36],[20221223,3844.82],[20221230,3839.5],[20230106,3895.08],[20230113,3999.09],[20230120,3972.61],[20230127,4070.56],[20230203,4136.48],[20230210,4090.46],[20230217,4079.09],[20230224,3970.04],[20230303,4045.64],[20230310,3861.59],[20230317,3916.64],[20230324,3970.99],[20230331,4109.31],[20230406,4105.02],[20230414,4137.64],[20230421,4133.52],[20230428,4169.48],[20230505,4136.25],[20230512,4124.08],[20230519,4191.98],[20230526,4205.45],[20230602,4282.37],[20230609,4298.86],[20230616,4409.59],[20230623,4348.33],[20230630,4450.38],[20230707,4398.95],[20230714,4505.42],[20230721,4536.34],[20230728,4582.23],[20230804,4478.03],[20230811,4464.05],[20230818,4369.71],[20230825,4405.71],[20230901,4515.77],[20230908,4457.49],[20230915,4450.32],[20230922,4320.06],[20230929,4288.05],[20231006,4308.5],[20231013,4327.78],[20231020,4224.16],[20231027,4117.37],[20231103,4358.34],[20231110,4415.24],[20231117,4514.02],[20231124,4559.34],[20231201,4594.63],[20231208,4604.37],[20231215,4719.19],[20231222,4754.63],[20231229,4769.83],[20240105,4697.24],[20240112,4783.83],[20240119,4839.81],[20240126,4890.97],[20240202,4958.61],[20240209,5026.61],[20240216,5005.57],[20240223,5088.8],[20240301,5137.08],[20240308,5123.69],[20240315,5117.09],[20240322,5234.18],[20240328,5254.35],[20240405,5204.34],[20240412,5123.41],[20240419,4967.23],[20240426,5099.96],[20240503,5127.79],[20240510,5222.68],[20240517,5303.27],[20240524,5304.72],[20240531,5277.51],[20240607,5346.99],[20240614,5431.6],[20240621,5464.62],[20240628,5460.48],[20240705,5567.19],[20240712,5615.35],[20240719,5505],[20240726,5459.1],[20240802,5346.56],[20240809,5344.16],[20240816,5554.25],[20240823,5634.61],[20240830,5648.4],[20240906,5408.42],[20240913,5626.02],[20240920,5702.55],[20240927,5738.17],[20241004,5751.07],[20241011,5815.03],[20241018,5864.67],[20241025,5808.12],[20241101,5728.8],[20241108,5995.54],[20241115,5870.62],[20241122,5969.34],[20241129,6032.38],[20241206,6090.27],[20241213,6051.09],[20241220,5930.85],[20241227,5970.84],[20250103,5942.47],[20250110,5827.04],[20250117,5996.66],[20250124,6101.24],[20250131,6040.53],[20250207,6025.99],[20250214,6114.63],[20250221,6013.13],[20250228,5954.5],[20250307,5770.2],[20250314,5638.94],[20250321,5667.56],[20250328,5580.94],[20250404,5074.08],[20250411,5363.36],[20250417,5282.7],[20250425,5525.21],[20250502,5686.67],[20250509,5659.91],[20250516,5958.38],[20250523,5802.82],[20250530,5911.69],[20250606,6000.36],[20250613,5976.97],[20250620,5967.84],[20250627,6173.07],[20250703,6279.35],[20250711,6259.75],[20250718,6296.79],[20250725,6388.64],[20250801,6238.01],[20250808,6389.45],[20250815,6449.8],[20250822,6466.91],[20250829,6460.26],[20250905,6481.5],[20250912,6584.29],[20250919,6664.36],[20250926,6643.7],[20251003,6715.79],[20251010,6552.51],[20251017,6664.01],[20251024,6791.69],[20251031,6840.2],[20251107,6728.8],[20251114,6734.11],[20251121,6602.99],[20251128,6849.09],[20251205,6870.4],[20251212,6827.41],[20251219,6834.5],[20251226,6929.94],[20260102,6858.47],[20260109,6966.28],[20260116,6940.01],[20260123,6915.61],[20260130,6939.03],[20260206,6932.3],[20260213,6836.17],[20260220,6909.51],[20260227,6878.88],[20260306,6740.02],[20260313,6632.19],[20260320,6506.48],[20260327,6368.85],[20260402,6582.69],[20260410,6816.89],[20260417,7126.06],[20260424,7165.08],[20260501,7230.12],[20260508,7398.93],[20260515,7408.5],[20260522,7473.47],[20260529,7580.06],[20260605,7383.74],[20260612,7431.46],[20260618,7500.58],[20260626,7354.02],[20260702,7483.24],[20260710,7575.39],[20260717,7457.69],[20260724,7411.98],[20260731,7489.72],[20260807,7757.64],[20260814,7785.76],[20260821,7674.37],[20260828,7711.76],[20260904,7718.6],[20260911,7656.98],[20260918,7650.5],[20260925,7743.41],[20261002,7722.72],[20261009,7811.54],[20261016,7659.44],[20261023,7623.68],[20261030,7580.07],[20261106,7376.86],[20261113,7561.67],[20261120,6910.39],[20261127,7297.49],[20261204,7297.07],[20261211,7066.17],[20261218,7301.33]];
-
+const historyData=panel.history;
 const base={quote:{price:7301.33,prev:7196.60,at:'2026-12-18T21:00:00Z',source:'AP',mode:'close'},cape:{val:7301.33/37.8,date:'2026-12-18'},buffett:{val:236.8,ref:7651.54,date:'2026-09-30'},q:{eq:84181482,debt:33189435,assets:73641623,ref:7651.54,date:'2026-09-30'},eps:{val:307.20,date:'2026-09-30'},cpi:{val:(336.040/324.122-1)*100,date:'2026-11-01'},forward:{val:7196.60/16.9,date:'2026-12-17'},bond:{val:4.98,date:'2026-12-18'}};
-base.real={date:'2026-12-01',val:panel.rates.at(-1)};
-base.operating={date:'2026-09-30',rows:[]};
 let feed=JSON.parse(JSON.stringify(base));
 function readings(p){const {cape,buffett,q,eps,cpi,bond,forward}=feed;return [p/cape.val,buffett.val*p/buffett.ref,p/eps.val+cpi.val,(q.eq*p/q.ref+q.debt)/q.assets,bond.val-100*forward.val/p]}
 function imply(i,v){const {cape,buffett,q,eps,cpi,bond,forward}=feed;return [v*cape.val,v*buffett.ref/buffett.val,(v-cpi.val)*eps.val,(q.assets*v-q.debt)*q.ref/q.eq,bond.val>v?100*forward.val/(bond.val-v):Infinity][i]}
 const {quant,rank}=Valuation;
-const trained=Valuation.train(panel);
-let lastFit;
-function reference(years){
- // Price is deliberately absent from the cache key. A scenario cannot
- // change the conditioning variables, the reference scores or their levels.
- const key=JSON.stringify([years,feed.real,feed.operating,feed.cape,feed.buffett,feed.eps,feed.cpi,feed.q,feed.forward,feed.bond]);
- if(lastFit?.key===key)return lastFit;
- const inputs=Valuation.drivers([...panel.accounts,...feed.operating.rows],feed.real.val);
- const model=trained.condition(inputs);
- const score=p=>model.score(readings(p));
- const scores=Valuation.sort(trained.scores.slice(-years*4));
- const levels=[.05,.5,.95].map(q=>Valuation.invert(score,quant(scores,q)));
- const sample=historyData.slice(-years*4);
- const series=sample[0].map((_,i)=>{
-  const seq=sample.map(row=>row[i]),a=Valuation.sort(seq);
-  return {seq,a,quantiles:[.05,.5,.95].map(q=>quant(a,q))};
- });
- lastFit={key,inputs,model,score,scores,levels,series};
- return lastFit;
-}
 function calc(p,years){
- const {inputs,model,score,scores,levels,series}=reference(years),current=score(p);
- const values=readings(p),deviations=model.deviations(values);
- const metrics=values.map((v,i)=>{
-  const {seq,a,quantiles}=series[i];
-  return {v,seq,quantiles,rank:rank(a,v),levels:quantiles.map(q=>imply(i,q)),weight:model.weights[i],z:deviations[i]};
- });
- return {metrics,inputs,rank:rank(scores,current),levels,below:scores.filter(x=>x<current).length,count:scores.length};
+ const sample=historyData.slice(-years*4);
+ return {metrics:readings(p).map((v,i)=>{
+  const seq=sample.map(row=>row[i]);
+  const sorted=seq.slice().sort((a,b)=>a-b);
+  const quantiles=[.05,.5,.95].map(q=>quant(sorted,q));
+  return {v,seq,quantiles,rank:rank(sorted,v),levels:quantiles.map(q=>imply(i,q))};
+ })};
 }
+
 const links=["https://www.schwab.com/learn/story/are-stocks-overvalued-5-indicators-to-watch","https://apnews.com/article/d4b680a5fa081093dd08a4b022ae55ac","https://fred.stlouisfed.org/series/SP500","https://testfol.io/charts/shiller-pe/table/by-month","https://www.gurufocus.com/shiller-PE.php","https://buffettindicator.io/buffett-indicator-chart/","https://buffettindicator.io/methodology/","https://testfol.io/charts/s-p-500-pe-ratio/table/by-month","https://ycharts.com/indicators/sp_500_eps_ttm","https://fred.stlouisfed.org/series/CPIAUCNS","https://fred.stlouisfed.org/series/NCBEILQ027S","https://fred.stlouisfed.org/series/TLBSNNCB","https://fred.stlouisfed.org/series/TABSNNCB","https://www.federalreserve.gov/publications/2026-november-financial-stability-report-accessibility-tables.htm","https://fred.stlouisfed.org/series/DGS10","https://home.treasury.gov/","https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf","https://streetstats.finance/valuation/market","https://finance.yahoo.com/quote/%5EGSPC/","https://massive.com/","https://fred.stlouisfed.org/series/BOGZ1LM883164115Q","https://fred.stlouisfed.org/series/GDP","https://www.federalreserve.gov/releases/z1/current/html/F51_1_s.htm","https://www.federalreserve.gov/releases/z1/current/html/S11_1_b.htm"];
-links.push('https://fred.stlouisfed.org/series/REAINTRATREARAT10Y','https://www.federalreserve.gov/releases/z1/current/html/S11_1_i_q.htm','https://github.com/kevingao25/market-ledger#methodology');
 const $=id=>document.getElementById(id), get=(k)=>{try{return localStorage.getItem(k)}catch{}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let en=get('ledger-language')==='en',years=30,period=5,scenario=false,price=feed.quote.price,expanded=new Set(),state='snapshot',result,extra=[],lastCheck=0;
+let en=get('ledger-language')==='en',years=30,price=feed.quote.price,expanded=new Set(),state='snapshot',result,lastCheck=0;
 const T=(zh,eng)=>en?eng:zh,F=(n,dp=0)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp}):'—';
 const pct=(p,b,dp=1)=>!isFinite(p)?'—':(p>b?'+':p<b?'−':'')+F(Math.abs(p/b-1)*100,dp)+'%';
 const ink='#192435',gray='#64717e',blue='#214dc4',green='#087561',red='#bb412a';
@@ -221,87 +184,66 @@ const plus=icon('M4 12h16M12 4v16'),minus=icon('M4 12h16'),chev=icon('M6 9l6 6 6
 const link=(i,name)=>'<a href="'+links[i]+'" target="_blank" rel="noopener noreferrer">'+name+'</a>';
 const kind=v=>v>=95?'hot':v<=5?'cold':'';
 const val=(i,v)=>[F(v,2)+'×',F(v,1)+'%',F(v,2),F(v,3)+'×',(v<0?'+':v>0?'−':'')+F(Math.abs(v),2)+' pp'][i];
-function label(v){return v>=95?T('上侧 5%','Upper 5%'):v>=75?T('相对偏高','Elevated'):v<=5?T('下侧 5%','Lower 5%'):v<25?T('相对偏低','Below typical'):T('历史中段','Mid-range')}
 function specs(){
- const {cape,buffett,eps,cpi,q,forward,bond}=feed;
  return [
- [T('席勒市盈率','Shiller CAPE'),T('十年实际盈利','Real earnings, 10Y'),T('指数点位 ÷ 十年平均实际每股盈利','Index level ÷ 10-year average real EPS'),T('用通胀调整后的十年平均盈利平滑经济周期。当前盈利基数约为 $','Inflation-adjusted earnings smooth the business cycle. The average earnings base is $')+F(cape.val,2)+T('，截至 ',' as of ')+cape.date+'。',[[3,'Testfolio'],[4,'GuruFocus']]],
- [T('巴菲特指标','Buffett Indicator'),T('总市值与 GDP','Market cap / GDP'),T('美国上市股票市值 ÷ 名义 GDP','US equity market cap ÷ nominal GDP'),T('剔除 ETF 与封闭式基金以减少重复计算。','Excludes ETFs and closed-end funds to limit double counting. ')+buffett.date+T(' 的比值为 ',' ratio was ')+F(buffett.val,1)+T('%，按标普相对季末的涨跌幅推算全市场市值。','%. Market cap is scaled by the S&P 500 move since that quarter-end.'),[[5,'BuffettIndicator.io'],[20,'Fed Z.1'],[21,'GDP']]],
- [T('20 法则','Rule of 20'),T('盈利与通胀','Earnings + inflation'),T('滚动市盈率 + CPI 同比涨幅','Trailing P/E + annual CPI inflation'),T('滚动每股盈利为 $','Trailing EPS is $')+F(eps.val,2)+' ('+eps.date+T(')，CPI 同比涨幅为 ','). Annual CPI inflation is ')+F(cpi.val,2)+'% ('+cpi.date.slice(0,7)+T(')。盈利骤降时，市盈率可能短暂飙升。','). A collapse in earnings can briefly inflate this ratio.'),[[7,'Testfolio'],[8,'YCharts'],[9,'CPI']]],
- [T('托宾 Q','Tobin’s Q'),T('市值与重置成本','Replacement cost'),T('（股权市值 + 负债）÷ 总资产','(Equity value + liabilities) ÷ assets'),T('以美国非金融企业总资产近似重置成本。仅股权价值随标普价格调整，资产与负债沿用 ','US nonfinancial corporate assets proxy replacement cost. Equity tracks the index while assets and liabilities are held at ')+q.date+T(' 的季度值。',' levels.'),[[10,T('股权','Equity')],[11,T('负债','Liabilities')],[12,T('资产','Assets')]]],
- [T('美联储模型','Fed Model'),T('股债利差','Yield spread'),T('远期盈利收益率 − 十年期美债收益率','Forward earnings yield − 10Y Treasury yield'),T('利差以百分点（pp）计。利差越低，股市估值越高，故分位反向排列。远期每股盈利约 $','Smaller spreads imply richer equity valuations, so ranks are reversed. Forward EPS is $')+F(forward.val,2)+' ('+forward.date+T(')，十年期利率 ','). The 10-year yield is ')+F(bond.val,2)+'% ('+bond.date+').',[[13,T('美联储','Federal Reserve')],[14,'DGS10'],[forward.date===base.forward.date?16:17,forward.date===base.forward.date?'FactSet':'StreetStats']]]
+ [T('席勒市盈率','Shiller CAPE'),T('十年实际盈利','10Y real earnings'),T('股价 ÷ 十年平均实际每股盈利','Price ÷ 10Y average real EPS'),T('用十年盈利平滑周期波动。','Ten years of earnings smooth out business cycles.'),[[3,'Testfolio'],[4,'GuruFocus']]],
+ [T('巴菲特指标','Buffett Indicator'),T('市值与 GDP','Market cap / GDP'),T('美股总市值 ÷ 名义 GDP','US market cap ÷ nominal GDP'),T('按标普 500 涨跌估算季末以来的市值变化。','Market cap tracks the S&P 500 since quarter-end.'),[[22,'Fed Z.1'],[21,'GDP']]],
+ [T('20 法则','Rule of 20'),T('市盈率与通胀','P/E + inflation'),T('滚动市盈率 + CPI 同比涨幅','Trailing P/E + annual inflation'),T('通胀按百分点计算。','Inflation is measured in percentage points.'),[[8,'YCharts'],[9,'CPI']]],
+ [T('托宾 Q','Tobin’s Q'),T('市值与重置成本','Replacement cost'),T('（股权市值 + 负债）÷ 总资产','(Equity value + liabilities) ÷ assets'),T('用美国非金融企业总资产估算重置成本。','US nonfinancial assets approximate replacement cost.'),[[23,'Fed Z.1']]],
+ [T('美联储模型','Fed Model'),T('股债利差','Yield spread'),T('预期盈利收益率 − 十年期美债收益率','Forward earnings yield − 10Y Treasury yield'),T('利差越小，估值分位越高。','A narrower spread means a higher percentile.'),[[13,'Federal Reserve'],[14,'DGS10']]]
  ];
 }
 function stamp(at){return new Intl.DateTimeFormat(en?'en-US':'zh-CN',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'America/New_York'}).format(new Date(at))+' ET'}
 function drawStatus(){
  const q=feed.quote,age=Date.now()-Date.parse(q.at);
- const msg=state==='loading'?T('正在更新','Updating'):state==='snapshot'?T('收盘快照','Closing snapshot'):state==='offline'?T('更新失败，保留旧值','Update failed · saved data'):age>96*36e5?T('行情滞后','Stale quote'):q.mode==='live'&&age<=120000&&age>=0?T('实时行情','Real time'):q.mode==='close'?T('收盘行情','Close'):T('行情可能延迟','May be delayed');
- $('status').innerHTML='<span class="dot '+(msg===T('实时行情','Real time')?'live':'')+'"></span><span>'+msg+'</span><span class="cut">/</span><span>'+stamp(q.at)+'</span><button class="refresh '+(state==='loading'?'busy':'')+'" id="refresh" title="'+T('刷新行情','Refresh prices')+'" aria-label="'+T('刷新行情','Refresh prices')+'">'+icon('M20 11a8 8 0 1 0-2 6M20 5v6h-6')+'</button>';
+ const msg=state==='loading'?T('正在更新','Updating'):state==='snapshot'?T('收盘快照','Closing snapshot'):state==='offline'?T('上次行情','Saved quote'):age>96*36e5?T('行情滞后','Stale quote'):q.mode==='live'&&age<=120000&&age>=0?T('实时行情','Real time'):q.mode==='close'?T('收盘行情','Close'):T('延迟行情','Delayed');
+ $('status').innerHTML='<strong>'+T('标普 500','S&P 500')+'　'+F(q.price,2)+'</strong><span class="dot '+(msg===T('实时行情','Real time')?'live':'')+'"></span><span>'+msg+'</span><span class="cut">/</span><span>'+stamp(q.at)+'</span><button class="refresh '+(state==='loading'?'busy':'')+'" id="refresh" title="'+T('刷新行情','Refresh prices')+'" aria-label="'+T('刷新行情','Refresh prices')+'">'+icon('M20 11a8 8 0 1 0-2 6M20 5v6h-6')+'</button>';
  $('refresh').onclick=()=>refresh(true)
 }
 function menu(){
  document.documentElement.lang=en?'en':'zh-CN';document.title='Market Ledger · '+T('美股估值','US Market Valuation');
- $('nav').innerHTML='<button id="simulate" aria-expanded="'+scenario+'">'+icon('M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0')+(scenario?T('退出模拟','Exit model'):T('情景测算','What if'))+'</button><button id="methods">'+T('数据说明','Methods')+'</button><div class="lang"><button lang="zh-CN" data-en="0" aria-pressed="'+(!en)+'">中文</button><i></i><button lang="en" data-en="1" aria-pressed="'+en+'">EN</button></div>';
- $('scenario').hidden=!scenario;
- $('simLabel').textContent=T('假设标普点位','Model S&P 500 at');$('reset').textContent=T('恢复现价','Reset');
- $('methods').onclick=help;
- $('simulate').onclick=()=>{scenario=!scenario;price=feed.quote.price;$('target').value=F(price,2).replaceAll(',','');$('slider').value=Math.round(price);menu();render();if(scenario)$('target').select()};
+ $('nav').innerHTML='<div class="lang"><button lang="zh-CN" data-en="0" aria-pressed="'+(!en)+'">中文</button><i></i><button lang="en" data-en="1" aria-pressed="'+en+'">EN</button></div>';
  $('nav').querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{en=b.dataset.en==='1';save('ledger-language',en?'en':'zh');menu();render()});
- $('indTitle').textContent=T('单项估值','Indicators');
+ $('indTitle').textContent=T('美股估值','US valuations');
  $('controls').innerHTML='<button id="toggle"></button><label class="select"><select aria-label="'+T('分位参考期','Percentile history')+'" id="years">'+[10,20,30].map(n=>'<option value="'+n+'" '+(n===years?'selected':'')+'>'+T('近 '+n+' 年',n+' years')+'</option>').join('')+'</select>'+chev+'</label>';
  $('years').onchange=e=>{years=+e.target.value;render()};
  $('toggle').onclick=()=>{expanded=expanded.size===5?new Set():new Set([0,1,2,3,4]);table();graphs()};
- $('foot').innerHTML='<span>'+T('主图显示调整后的综合点位。表内为各指标单独换算的标普点位及相对所选价格的变动幅度。','The main chart shows adjusted composite levels. Each row shows the individual indicator’s implied S&P 500 levels and moves from the selected price.')+'</span><button id="data">'+T('来源与更新时间','Sources & timestamps')+'</button>';
+ $('foot').innerHTML='<span>'+T('分位越高，估值越贵。P5、P50、P95 为对应的标普 500 点位。','Higher percentiles mean higher valuations. P5, P50 and P95 show implied S&P 500 levels.')+'</span><button id="data">'+T('数据来源','Sources')+'</button>';
  $('data').onclick=help;
  drawStatus();
 }
 function render(){
+ price=feed.quote.price;
  result=calc(price,years);
- const r=result.rank;
- const words=T('高于样本中的 '+result.below+' / '+result.count+' 个季度','Above '+result.below+' of '+result.count+' quarters');
- const context=T('基本面调整后 · '+years+' 年','Fundamentals adjusted · '+years+'Y');
- $('overview').innerHTML='<h1>'+(scenario?T('模拟估值分位','Modeled percentile'):T('美股综合估值分位','US valuation percentile'))+'</h1><button class="basis" id="basis" aria-haspopup="dialog">'+context+' '+icon('M12 11v6M12 7v1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0')+'</button><div class="big">'+F(r,1)+'<sup>%</sup></div><div><div class="rate '+(r>=75?'hot':r<25?'cold':'')+'">'+label(r)+'</div><div class="intro">'+words+'</div></div><div class="ruler"><div class="ticks">'+Array.from({length:101},(_,n)=>'<span style="'+(n<=5?'background:'+green:n>=95?'background:'+red:'')+'"></span>').join('')+'<b style="left:'+r+'%"></b></div><div class="pair"><span class="cold">'+T('低位','Low')+' · 0</span><span>50</span><span class="hot">100 · '+T('高位','High')+'</span></div></div>';
- $('basis').onclick=()=>help(true);
- let q=feed.quote,b=scenario?q.price:q.prev;
- $('delta').textContent=pct(price,q.price);
- $('ticker').textContent=scenario?T('标普 500 · 模拟价格','S&P 500 · Scenario'):T('标普 500 指数','S&P 500 Index');
- $('price').innerHTML='<span class="price">'+F(price,2)+'</span>'+(b?'<span class="move '+(scenario?'blue':price>=b?'cold':'hot')+'">'+(scenario?T('较现价 ','vs. quote '):(price>=b?'+':'−')+F(Math.abs(price-b),2)+' · ')+pct(price,b,2)+'</span>':'');
- $('ranges').innerHTML=[1,3,5,10].map(n=>'<button data-period="'+n+'" aria-pressed="'+(n===period)+'">'+n+T(' 年','Y')+'</button>').join('');
- $('ranges').querySelectorAll('button').forEach(b=>b.onclick=()=>{period=+b.dataset.period;$('ranges').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',String(e===b)));chart(-1)});
  table();graphs()
 }
 function table(){
- let headings=[T('指标','Indicator'),T('走势','Trend')+' · '+years+T(' 年','Y'),scenario?T('模拟值','Model'):T('当前值','Reading'),T('原始分位','Raw rank'),T('P5 机会','P5 Low'),T('P50 中位','P50 Mid'),T('P95 风险','P95 High'),''];
- $('toggle').innerHTML=icon('M3 4h18v16H3ZM6 15l4-5 4 3 4-6')+(expanded.size===5?T('收起全部','Collapse all'):T('展开全部图表','All charts'));
+ const headings=[T('指标','Indicator'),T('走势','Trend')+' · '+years+T(' 年','Y'),T('当前值','Value'),T('估值分位','Percentile'),T('P5 低位','P5 Low'),T('P50 中位','P50 Median'),T('P95 高位','P95 High'),''];
+ $('toggle').innerHTML=icon('M3 4h18v16H3ZM6 15l4-5 4 3 4-6')+(expanded.size===5?T('收起全部','Collapse all'):T('全部图表','All charts'));
  let defs=specs();
  $('table').innerHTML='<div class="grid th">'+headings.map((h,n)=>'<span class="'+(n===4?'cold':n===6?'hot':'')+'">'+h+'</span>').join('')+'</div>'+result.metrics.map((m,i)=>{
  const d=defs[i],is=expanded.has(i),vals=m.seq.map(v=>i===4?-v:v),a=Math.min(...vals),b=Math.max(...vals);
  const spark=vals.map((v,k)=>(k?'L':'M')+(k*138/(vals.length-1)).toFixed(2)+' '+(36-32*(v-a)/(b-a||1)).toFixed(2)).join(' ');
  const specs=m.levels.map((p,j)=>'<span class="num '+['cold','','hot'][j]+'"><span class="mobile">'+headings[j+4]+'</span>'+F(p)+'<small>'+pct(p,price)+'</small></span>').join('');
- return '<div class="entry"><button type="button" class="grid line" data-i="'+i+'" aria-expanded="'+is+'" aria-controls="detail'+i+'"><span class="name">'+d[0]+'<small>'+d[1]+'</small></span><span class="spark"><svg viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"><path d="'+spark+'" stroke="'+blue+'" stroke-width="1.45" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></span><span class="num"><span class="mobile">'+headings[2]+'</span>'+val(i,m.v)+'</span><span class="pct '+kind(m.rank)+'"><span class="mobile">'+headings[3]+'</span>'+F(m.rank,1)+'%</span>'+specs+'<span class="plus">'+(is?minus:plus)+'</span></button><div class="detail" id="detail'+i+'" '+(is?'':'hidden')+'><div><div class="kicker">'+d[0]+' · '+T('季度历史','Quarterly history')+'</div><figure id="g'+i+'" tabindex="0" role="img" class="graph"></figure><div class="statline">'+m.quantiles.map((v,j)=>'<span class="'+['cold','muted','hot'][j]+'">P'+[5,50,95][j]+'　'+val(i,v)+'</span>').join('')+'</div></div><div><h3>'+d[2]+'</h3><p>'+d[3].replace(/。$/,T('。','.'))+'</p><div class="source">'+d[4].map(a=>link(...a)).join(' ')+'</div></div></div></div>'
+ return '<div class="entry"><button type="button" class="grid line" data-i="'+i+'" aria-expanded="'+is+'" aria-controls="detail'+i+'"><span class="name">'+d[0]+'<small>'+d[1]+'</small></span><span class="spark"><svg viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"><path d="'+spark+'" stroke="'+blue+'" stroke-width="1.45" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></span><span class="num"><span class="mobile">'+headings[2]+'</span>'+val(i,m.v)+'</span><span class="pct '+kind(m.rank)+'"><span class="mobile">'+headings[3]+'</span>'+F(m.rank,1)+'%<i class="scale" aria-hidden="true" style="--rank:'+m.rank+'%"></i></span>'+specs+'<span class="plus">'+(is?minus:plus)+'</span></button><div class="detail" id="detail'+i+'" '+(is?'':'hidden')+'><div><div class="kicker">'+d[0]+' · '+series(i)[0][0]+' – '+series(i).at(-1)[0]+'</div><figure id="g'+i+'" tabindex="0" role="img" class="graph"></figure></div><div><h3>'+d[2]+'</h3><p>'+d[3]+'</p><div class="source">'+d[4].map(a=>link(...a)).join(' ')+'</div></div></div></div>'
  }).join('');
  $('table').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;expanded.has(i)?expanded.delete(i):expanded.add(i);table();graphs();$('table').querySelector('[data-i="'+i+'"]').focus({preventScroll:true})})
 }
-function ymd(at){return +new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at)).replaceAll('-','')}
 function series(i){
- if(i<0){
-  const d=ymd(feed.quote.at);
-  return Array.from(new Map([...quotes,...extra,[d,feed.quote.price]])).filter(row=>row[0]>=d-period*10000&&row[0]<=d).sort((a,b)=>a[0]-b[0])
- }
  const m=result.metrics[i];
- return m.seq.map((v,n)=>{let k=1996*4+3+120-years*4+n;return [Math.floor(k/4)+' Q'+(k%4+1),i===4?-v:v]})
+ return m.seq.map((v,n)=>{let k=panel.start+historyData.length-m.seq.length+n;return [Math.floor(k/4)+' Q'+(k%4+1),i===4?-v:v]})
 }
 function chart(i){
- const main=i===-1,el=$(main?'mainChart':'g'+i);if(!el||!el.clientWidth)return;
- const w=el.clientWidth,h=el.clientHeight,top=15,bot=h-26,left=main?39:35,right=w-(main?88:84),pw=right-left;
- const data=series(i),m=main?result:result.metrics[i],ref=(main?m.levels:m.quantiles.map(v=>i===4?-v:v));
+ const el=$('g'+i);if(!el||!el.clientWidth)return;
+ const w=el.clientWidth,h=el.clientHeight,top=15,bot=h-26,left=35,right=w-86,pw=right-left;
+ const data=series(i),m=result.metrics[i],ref=m.quantiles.map(v=>i===4?-v:v);
  const values=data.map(row=>row[1]),all=values.concat(ref.filter(Number.isFinite));
  let lo=Math.min(...all),hi=Math.max(...all),margin=(hi-lo||1)*.08;lo-=margin;hi+=margin;
- const dates=main?data.map(([d])=>Date.UTC(Math.floor(d/10000),Math.floor(d/100)%100-1,d%100)):data.map((r,k)=>k);
- const x=n=>left+pw*(dates[n]-dates[0])/(dates.at(-1)-dates[0]||1),y=v=>bot-(bot-top)*(v-lo)/(hi-lo);
+
+ const x=n=>left+pw*n/(data.length-1),y=v=>bot-(bot-top)*(v-lo)/(hi-lo);
  const txt=(xx,yy,v,c=gray,align='middle',wt=400)=>'<text x="'+xx+'" y="'+yy+'" font-size="12" font-weight="'+wt+'" fill="'+c+'" text-anchor="'+align+'">'+v+'</text>';
  const line=(x1,y1,x2,y2,c,dash='')=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
- const tag=(a,j)=>'P'+[5,50,95][j]+'   '+F(a,main?0:i===1?1:2)+(i===1?'%':'');
+ const tag=(a,j)=>'P'+[5,50,95][j]+'   '+F(a,i===1?1:i===3?3:2)+(i===1?'%':i===4?' pp':'');
  let grid='',tags='',bands='',labels=ref.map((v,j)=>({v,j,cy:y(v)})).filter(l=>isFinite(l.v)).sort((a,b)=>a.cy-b.cy);
  let last=-40;
  for(let l of labels){l.pos=Math.max(l.cy,last+22);last=l.pos}
@@ -315,21 +257,21 @@ function chart(i){
  for(let v=Math.ceil(lo/unit)*unit;v<=hi;v+=unit){
   grid+=txt(left-6,y(v)+4,F(v,unit<.2?2:unit<1||unit%1?1:0),gray,'end')+line(left,y(v),right,y(v),'#e3e7e8')
  }
- let n=w<395?3:w<565?4:6;if(main&&period===3)n=4;
+ let n=w<395?3:w<565?4:6;
  for(let k=0;k<n;k++){
  let idx=Math.round(k*(data.length-1)/(n-1)),d=String(data[idx][0]);
- grid+=txt(x(idx),h-5,main&&period===1?d.slice(2,4)+'/'+d.slice(4,6):d.slice(0,4))
+ grid+=txt(x(idx),h-5,d.slice(0,4))
  }
  let path=values.map((v,k)=>(k?'L':'M')+x(k).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
  let gid='wash'+(i+1);
- el.setAttribute('aria-label',(main?'S&P 500':specs()[i][0])+T(' 历史走势，方向键查看数据',' history, use arrow keys to explore'));
+ el.setAttribute('aria-label',specs()[i][0]+T(' 历史走势，方向键查看数据',' history, use arrow keys to explore'));
  el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+blue+'" stop-opacity=".14"/><stop offset="1" stop-color="'+blue+'" stop-opacity=".005"/></linearGradient></defs>'+grid+'<path d="'+path+'L'+right+' '+bot+'L'+left+' '+bot+'Z" fill="url(#'+gid+')"/>'+bands+'<path d="'+path+'" stroke="'+blue+'" stroke-width="1.9" fill="none" stroke-linejoin="round"/><circle cx="'+right+'" cy="'+y(values.at(-1))+'" r="3.7" fill="'+blue+'" stroke="white" stroke-width="1.4"/>'+tags+'<g opacity="0" class="cursor">'+line(0,top,0,bot,gray,'3 3')+'<circle r="4.5" fill="'+blue+'" stroke="white" stroke-width="2"/></g></svg><div class="tooltip" hidden></div>';
  const cursor=el.querySelector('.cursor'),tip=el.querySelector('.tooltip');
  let index=data.length-1;
  function show(k){
  index=Math.max(0,Math.min(data.length-1,k));let [d,v]=data[index],px=x(index),py=y(v);d=String(d);
  cursor.setAttribute('opacity','1');cursor.setAttribute('transform','translate('+px+' 0)');cursor.lastElementChild.setAttribute('cy',py);
- tip.hidden=false;tip.innerHTML='<span>'+(main?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):d)+'</span>'+(main?F(v,2):val(i,i===4?-v:v));
+ tip.hidden=false;tip.innerHTML='<span>'+d+'</span>'+val(i,i===4?-v:v);
  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,px>w/2?px-tip.offsetWidth-10:px+10))+'px';
  tip.style.top=Math.max(0,Math.min(h-tip.offsetHeight,py-25))+'px'
  }
@@ -338,7 +280,7 @@ function chart(i){
  el.onblur=el.onpointerleave=hide;
  el.onkeydown=e=>{if(e.key==='Escape')hide();if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}}
 }
-function graphs(){chart(-1);for(const i of expanded)chart(i)}
+function graphs(){for(const i of expanded)chart(i)}
 function forwardSource(){
  const {report,date}=feed.forward;
  if(/^\d{4}-\d\d-\d\d$/.test(report)){
@@ -348,57 +290,26 @@ function forwardSource(){
  }
  return date===base.forward.date?link(16,'FactSet*'):link(17,'StreetStats');
 }
-let methodFirst=false;
-function methodology(){
- const names=specs().map(d=>d[0]);
- const comparison=[10,20,30].map(n=>{
-  const scores=Valuation.sort(trained.scores.slice(-4*n));
-  const percentile=rank(scores,reference(years).score(price));
-  return '<td>'+n+T(' 年','Y')+' · '+F(percentile,1)+'%</td>';
- }).join('');
- const rows=result.metrics.map(({weight,z},i)=>'<tr><td>'+names[i]+'</td><td>'+F(weight*100,1)+'%</td><td>'+(z>0?'+':'')+F(z,2)+'</td></tr>').join('');
- const inputs=[T('十年期实际利率','10Y real rate'),T('经营盈余占增加值比重','Operating surplus / value added'),T('经营资本回报率代理值','Operating return proxy'),T('五年实际经营盈余年化增长','Real surplus growth, 5Y CAGR'),T('知识产权产品占非金融资产比重','IP products / nonfinancial assets')];
- return '<h3>'+T('综合估值分位怎么算','How the headline works')+'</h3><p>'+
- T('在所选的 '+result.count+' 个季度里，有 '+result.below+' 个季度的综合分数低于当前值。按相邻分数插值，得到第 '+F(result.rank,1)+' 分位。分位越高，说明相对当时的基本面越贵。',result.below+' of '+result.count+' quarterly scores fall below this reading. Interpolation gives a percentile of '+F(result.rank,1)+'. Higher means more expensive relative to economic conditions.')+
- '</p><h3>'+T('参考期会影响排名','How the window changes the rank')+'</h3><table><tr>'+comparison+'</tr></table><p>'+
- T('同一估值在不同市场周期中的排名可能相差很大。10 年样本只有 40 个季度，每端 5% 约为两个季度。','Rank depends on the market cycles included. A ten-year window has just 40 quarters, about two in each 5% tail.')+
- '</p><h3>'+T('五项指标如何合成','Combining the measures')+'</h3><p>'+T('下表中的偏离值衡量指标比模型估计高或低多少，以历史偏离的中位数为中心。首页下方的单项分位仍按原始指标排名。','Deviations measure how far each reading sits above or below its model estimate, centered on the historical median error. The individual charts show unadjusted ranks.')+
- '</p><table class="weights"><thead><tr><th>'+T('指标','Indicator')+'</th><th>'+T('权重','Weight')+'</th><th>'+T('标准化偏离','Deviation')+'</th></tr></thead><tbody>'+rows+'</tbody></table><p>'+
- T('从 1990 年开始，先用 27 个季度训练。此后每季只用此前的观测拟合岭回归，估算五项指标在当季经济条件下的水平。用统一尺度衡量偏离，降低相关性高的指标的重复影响，单项权重上限为 35%。最后用综合分数在历史中的排名计算分位。','Training starts in 1990 with 27 quarters. For each following quarter, ridge regressions fitted on earlier observations estimate all five measures given the economic backdrop. A common scale for each measure and correlation-aware weights limit duplication. No measure exceeds 35%. We rank the combined score against historical scores.')+
- '</p><h3>'+T('基本面输入','Economic inputs')+'</h3><table>'+inputs.map((n,i)=>'<tr><td>'+n+'</td><td>'+F(result.inputs[i],2)+'%</td></tr>').join('')+'</table><p>'+
- T('美国非金融企业的经营盈余率和资本回报取三年口径。资本回报用税后经营盈余除以非金融资产估算。知识产权产品仅覆盖部分无形资产。模型没有额外的 AI 溢价。','Operating margins and returns use three years of US nonfinancial corporate data. Returns use after-tax operating surplus over nonfinancial assets. IP products capture only part of intangible investment. There is no assumed AI premium.')+
- '</p><p>'+T('参考期为 ','Reference period ')+(2026-years)+' Q4 – 2026 Q3'+T('。使用修订后的历史数据。参考期、参数和数据更新都会影响排名。该模型由 Market Ledger 编制，分位不代表涨跌概率或公允价值。','. Uses revised data. Results depend on the window, parameters and data releases. This Market Ledger model measures relative valuation, not fair value or the probability of a decline.')+' '+link(26,T('公式与验证','Formulas and validation'))+'</p>';
-}
-function help(first=false){
- if(!$('dialog').open)methodFirst=first===true;
- $('helpTitle').textContent=T('数据与方法','Data & methodology');
+function help(){
+ $('helpTitle').textContent=T('数据来源','Sources');
  $('dismiss').innerHTML=cross;$('dismiss').setAttribute('aria-label',T('关闭','Close'));
- let rows=[[T('标普 500','S&P 500'),stamp(feed.quote.at),link(({AP:1,FRED:2,Yahoo:18,Massive:19})[feed.quote.source]??2,feed.quote.source)],
+ let rows=[[T('标普 500','S&P 500'),feed.quote.at.slice(0,10),link(({AP:1,FRED:2,Yahoo:18,Massive:19})[feed.quote.source]??2,feed.quote.source)],
  [T('十年实际盈利','Real EPS base'),feed.cape.date,feed.cape.provider==='Testfolio'?link(3,'Testfolio*'):link(4,'GuruFocus')],
  [T('总市值 / GDP','Market cap / GDP'),feed.buffett.date,link(22,'Z.1')+' / '+link(21,'GDP')],
  [T('滚动每股盈利','Trailing EPS'),feed.eps.date,feed.eps.provider==='Testfolio'?link(7,'Testfolio*'):link(8,'YCharts')],
  ['CPI',feed.cpi.date.slice(0,7),link(9,'FRED')],
- [T('实际利率','Real yield'),feed.real.date.slice(0,7),link(24,'Cleveland Fed')],
- [T('经营数据','Operating data'),feed.operating.date,link(25,'Z.1')],
- [T('非金融企业资产负债表','Corporate balance sheet'),feed.q.date,link(23,'Fed Z.1')],
+ [T('资产负债表','Balance sheet'),feed.q.date,link(23,'Fed Z.1')],
  [T('远期每股盈利','Forward EPS'),feed.forward.date,forwardSource()],
  [T('十年期美债','10Y Treasury'),feed.bond.date,link(feed.bond.date===base.bond.date?15:14,'US 10Y')]];
- $('copy').innerHTML='<h3>'+T('各项数据截至','Source dates')+'</h3><table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><p>'+T('* 估算值。用同日标普收盘价除以公布的估值倍数。FactSet 周报采用报告发布前一个交易日的收盘价。','* Estimates use the closing index level divided by the published multiple. FactSet uses the close before the weekly report.')+'</p><p>'+(hosted?T('页面打开时每分钟检查指数行情，每小时检查基本面。数据源可能延迟。无法联网时保留最近可用的数据，月度与季度数据按发布频率更新。','While open, the page polls prices every minute and fundamentals hourly. Feeds can lag. If a source fails, its last available values remain in use. Monthly and quarterly inputs change on release.'):T('这是独立预览版。内嵌页面默认显示保存的快照。手动刷新需要数据源允许浏览器直接访问，失败时保留最近可用值。','This preview starts from a saved snapshot. Refreshing depends on the data providers allowing direct browser requests. If unavailable, saved readings remain visible.'))+'</p><p>'+T('五项指标参考 ','Indicators follow ')+link(0,'Charles Schwab')+T('。综合模型由本站独立编制。','. Market Ledger calculates the composite independently.')+'</p><h3>'+T('点位与模拟','Levels and scenarios')+'</h3><p>'+T('保持盈利、通胀、利率、资产、负债和 GDP 不变，反求各分位对应的标普点位。按标普涨跌幅近似全市场与非金融企业市值变化。主图蓝线是实际行情，虚线是按当前基本面推算的固定点位。模拟只改变估值读数。','Levels hold earnings, inflation, rates, assets, liabilities and GDP fixed. Market capitalization and nonfinancial equity are scaled with the index. The blue line shows observed prices. Dashed lines use current fundamentals. Scenarios change modeled readings only.')+'</p><p>'+T('历史市盈率取季末月均价口径。其余数据按所属季度匹配，可能含修订。结果仅供研究。','Historical P/E and CAPE use quarter-end monthly averages. Other inputs are matched by quarter and can include revisions. For research only.')+'</p>';
+ $('copy').innerHTML='<table>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><p>'+T('* 估算值。点位按其他条件不变换算。','* Estimate. Implied levels hold other inputs fixed.')+'</p>';
  if(missing.length){
-  const labels={real:T('实际利率','Real rate'),accounts:T('经营数据','Operating data'),cape:'CAPE',buffett:T('巴菲特指标','Buffett'),eps:T('滚动盈利','Trailing EPS'),cpi:'CPI',q:T('托宾 Q','Tobin’s Q'),forward:T('预期盈利','Forward EPS'),bond:T('国债收益率','Treasury yield')};
-  $('copy').innerHTML='<p role="status">'+T('以下数据源暂不可用，沿用表内日期的数值。','Using saved values for unavailable inputs. ')+missing.map(k=>labels[k]).join(T('、',', '))+'</p>'+$('copy').innerHTML
+  const labels={cape:'CAPE',buffett:T('巴菲特指标','Buffett'),eps:T('滚动盈利','Trailing EPS'),cpi:'CPI',q:T('托宾 Q','Tobin’s Q'),forward:T('预期盈利','Forward EPS'),bond:T('美债','Treasury')};
+  $('copy').innerHTML+='<p role="status">'+T('沿用上次数据 · ','Saved data · ')+missing.map(k=>labels[k]).join(T('、',', '))+'</p>'
  }
- $('copy').innerHTML=methodFirst?methodology()+$('copy').innerHTML:$('copy').innerHTML+methodology();
  if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0}
 }
 $('dismiss').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()}};
-function model(p){price=p;$('target').value=p;$('slider').value=Math.round(p);render()}
-$('reset').onclick=()=>model(feed.quote.price);
-$('slider').oninput=e=>model(+e.target.value);
-$('target').oninput=e=>{let p=+e.target.value;if(p>=1000&&p<=20000){price=p;$('slider').value=Math.round(p);render()}};
-$('target').onchange=e=>model(Math.round(Math.max(1000,Math.min(20000,+e.target.value||price))*100)/100);
-$('target').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 window.addEventListener('resize',graphs);
 const hosted=true;
 async function download(path){
@@ -410,12 +321,8 @@ function saneQuote(q){
  if(!q||!(q.price>500&&q.price<50000)||!isFinite(Date.parse(q.at))||Date.parse(q.at)>Date.now()+300000)throw Error('Invalid quote');
  return q
 }
-function quarterEnd(offset){
- const t=panel.start+panel.history.length+offset;
- return new Date(Date.UTC(Math.floor(t/4),3*(t%4+1),0)).toISOString().slice(0,10);
-}
 function merge(payload){
- for(let key of ['eps','forward','cpi','bond','q','buffett','cape','real']){
+ for(let key of ['eps','forward','cpi','bond','q','buffett','cape']){
  let next=payload[key],old=feed[key];
  if(!next||!/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<=old.date||Date.parse(next.date)>Date.now()+86400000)continue;
  // Keep reported trailing earnings through the next quarter before using an estimate.
@@ -423,25 +330,14 @@ function merge(payload){
   const end=Date.UTC(+old.date.slice(0,4),+old.date.slice(5,7)+3,0);
   if(Date.parse(next.date)<=end)continue;
  }
- if(!Object.keys(base[key]).every(k=>k==='date'||(Number.isFinite(next[k])&&(['cpi','bond','real'].includes(key)?Math.abs(next[k])<50:next[k]>0))))continue;
+ if(!Object.keys(base[key]).every(k=>k==='date'||(Number.isFinite(next[k])&&(['cpi','bond'].includes(key)?Math.abs(next[k])<50:next[k]>0))))continue;
  feed[key]=next
  }
- // Only consecutive, complete quarterly records can advance the model.
- if(Array.isArray(payload.accounts)){
-  for(const {date,row} of payload.accounts){
-   const nextDate=quarterEnd(feed.operating.rows.length);
-   if(date!==nextDate||Date.parse(date)>Date.now()||!Array.isArray(row)||row.length!==6||!row.every(n=>Number.isFinite(n)&&n>0))continue;
-   if(row[0]<row[1]||row[1]<row[2]||row[3]<row[4])continue;
-   feed.operating={date,rows:[...feed.operating.rows,row]};
-  }
- }
- if(Array.isArray(payload.extra)&&payload.extra.length)extra=payload.extra.filter(row=>row[0]>20261218&&row[1]>500);
  if(payload.quote&&['AP','FRED','Yahoo','Massive'].includes(payload.quote.source)&&Date.parse(payload.quote.at)>=Date.parse(feed.quote.at)&&Number.isFinite(payload.quote.price))feed.quote=saneQuote(payload.quote);
 }
 let pending=false,macroTime=0,macroPending=false,missing=[];
 function redraw(){
- save('ledger-data-v3',JSON.stringify({...feed,extra,accounts:feed.operating.rows.map((row,i)=>({row,date:quarterEnd(i)}))}));
- if(!scenario)price=feed.quote.price;
+ save('ledger-data-v3',JSON.stringify(feed));
  const focusIndex=document.activeElement?.closest?.('[data-i]')?.dataset.i;
  render();
  if(focusIndex!=null)$('table').querySelector('[data-i="'+focusIndex+'"]')?.focus({preventScroll:true});
@@ -453,7 +349,7 @@ async function refreshInputs(){
  let data={};
  try{data=await download('/api/fundamentals');merge(data)}catch{}
  finally{
-  missing=['cape','buffett','eps','cpi','q','forward','bond','real','accounts'].filter(k=>!data[k]);
+  missing=['cape','buffett','eps','cpi','q','forward','bond'].filter(k=>!data[k]);
   macroTime=Date.now()-(missing.length?45*60000:0);
   macroPending=false;
   redraw()
@@ -473,10 +369,8 @@ async function refresh(force=false){
  }
 }
 try{let cache=JSON.parse(get('ledger-data-v3'));if(cache)merge(cache)}catch{}
-price=feed.quote.price;
 menu();render();
 $('dialog').addEventListener('close',render);
-if('ResizeObserver' in window)new ResizeObserver(graphs).observe($('mainChart'));
 if(hosted){
  refresh();
  setInterval(()=>refresh(),60000);

@@ -21,10 +21,9 @@ def multiples(name,slug):
 archive=zipfile.ZipFile(fetch('z1.zip','https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip'))
 def series(table):
     return {r['date']:{k[:-2]:float(v) for k,v in r.items() if k.endswith('.Q') and v not in ('ND','')} for r in csv.DictReader(archive.read('csv/'+table+'.csv').decode().splitlines())}
-income=series('S11_1_i_q')
 assets=series('S11_1_b')
 equity=series('F51_1_s')
-cpi,gdp,nominal,real=fred('CPIAUCNS'),fred('GDP'),fred('DGS10'),fred('REAINTRATREARAT10Y','real')
+cpi,gdp,nominal=fred('CPIAUCNS'),fred('GDP'),fred('DGS10')
 cape,pe=multiples('cape','shiller-pe'),multiples('pe','s-p-500-pe-ratio')
 report=fetch('report.raw','https://www.federalreserve.gov/publications/2026-november-financial-stability-report-accessibility-tables.htm').read_text()
 table=report.split('<h5>Figure 1.4.')[1].split('</table>')[0]
@@ -38,11 +37,7 @@ def valuation(t):
     m=end(t)
     rate=nominal[max(d for d in nominal if d.startswith(m[:7]))]
     return [cape[m],(e['LM883164115']-e['LM564090005']-e['LM554090005'])/gdp[f'{t//4}-{(t%4)*3+1:02}-01']/10,pe[m]+yoy(t),(a['LM103164105']+a['FL104190005'])/a['FL102000005'],rate-100/fwd[m]]
-def inputs(t):
-    a=assets[q(t)]
-    i=income[q(t)]
-    return [i['FU106902501'],i['FU106402101'],i['FU106220001'],a['LM102010005'],a['LM105013765'],cpi[end(t)]]
-first,last=1990*4,2026*4+2
-data={'start':first,'history':[[round(n,7) for n in valuation(t)] for t in range(first,last+1)],'rates':[real[end(t)] for t in range(first,last+2)],'accounts':[inputs(t) for t in range(first-24,last+1)]}
-print(len(data['history']),data['history'][-1],data['accounts'][-1],data['rates'][-1])
+first,last=1996*4+3,2026*4+2
+data={'start':first,'history':[[round(n,7) for n in valuation(t)] for t in range(first,last+1)]}
+print(len(data['history']),data['history'][-1])
 Path(sys.argv[2]).write_text('const panel='+json.dumps(data,separators=(',',':'),allow_nan=False)+';\n')

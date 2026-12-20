@@ -106,11 +106,10 @@ async function fundamentals(){
  const out={},names=['SP500','DGS10','CPIAUCNS','NCBEILQ027S','TLBSNNCB','TABSNNCB','BOGZ1LM883164115Q','BOGZ1LM564090005Q','BOGZ1LM554090005Q','GDP'],values={};
  const quarterly=names.slice(3,9),deadline=Date.now()+15500;
  const tasks=[
-  loadSeries(['SP500','GDP','DGS10','CPIAUCNS','REAINTRATREARAT10Y'],values,deadline),
+  loadSeries(['SP500','GDP','DGS10','CPIAUCNS'],values,deadline),
   (async()=>{
    await Promise.allSettled([
-    financialAccounts('S11_1_b',{LM103164105:'NCBEILQ027S',FL104190005:'TLBSNNCB',FL102000005:'TABSNNCB',LM102010005:'capital',LM105013765:'intellectualProperty'},values),
-    financialAccounts('S11_1_i_q',{FA106902501:'gva',FA106402101:'surplus',FA106220001:'tax'},values),
+    financialAccounts('S11_1_b',{LM103164105:'NCBEILQ027S',FL104190005:'TLBSNNCB',FL102000005:'TABSNNCB'},values),
     financialAccounts('F51_1_s',{LM883164115:'BOGZ1LM883164115Q',LM564090005:'BOGZ1LM564090005Q',LM554090005:'BOGZ1LM554090005Q'},values)
    ]);
    await loadSeries(quarterly.filter(id=>!values[id]),values,deadline);
@@ -141,21 +140,6 @@ async function fundamentals(){
  tasks.push(weeklyPE().then(r=>alternative.fact=r));
  await Promise.allSettled(tasks);
  let {SP500:sp,DGS10:rates,CPIAUCNS:c}=values;
- const actual=values.REAINTRATREARAT10Y;
- if(actual){const [date,val]=actual.at(-1);out.real={date,val}}
- // S11.1.i.q HTML annualizes flows. The reference CSV uses quarterly amounts.
- const keys=['gva','surplus','tax','capital','intellectualProperty'];
- if(c&&keys.every(k=>values[k])){
-  const maps=keys.map(k=>new Map(values[k])),cpi=new Map(c);
-  const records=[];
-  for(const d of maps[0].keys()){
-   if(!maps.every(m=>m.has(d)))continue;
-   const date=iso(Date.UTC(+d.slice(0,4),+d.slice(5,7)+2,0)).slice(0,10);
-   const index=cpi.get(date.slice(0,7)+'-01');
-   if(index>0)records.push({date,row:[...maps.map((m,j)=>m.get(d)/(j<3?4:1)),index]});
-  }
-  if(records.length)out.accounts=records;
- }
  if(sp){
   for(const key of ['cape','eps']){
    const estimate=alternative[key];
@@ -170,7 +154,6 @@ async function fundamentals(){
     out.forward={date:prior[0],val:prior[1]/fact.pe,provider:'FactSet',report:fact.report};
   }
  }
- if(sp)out.extra=sp.filter(([d])=>d>'2026-12-18').map(([d,p])=>[+d.replaceAll('-',''),p]);
  if(rates){let [date,val]=rates.at(-1);out.bond={date,val}}
  if(c){let [date,num]=c.at(-1),prior=c.find(row=>row[0]===(+date.slice(0,4)-1)+date.slice(4));if(prior)out.cpi={date,val:100*(num/prior[1]-1)}}
  function matched(ids,apply){
@@ -194,7 +177,7 @@ async function api(request,env,ctx){
  try{
  const data=isQuote?await getMarket(env?.MASSIVE_API_KEY):await fundamentals();
  if(!Object.keys(data).length)throw Error('No data');
- const full=['cape','eps','forward','q','buffett','cpi','bond','real','accounts'].every(k=>data[k]);
+ const full=['cape','eps','forward','q','buffett','cpi','bond'].every(k=>data[k]);
  const ttl=isQuote?30:full?1800:300;
  let res=Response.json(data,{headers:{'Cache-Control':'public, max-age='+ttl,'Netlify-CDN-Cache-Control':'public, durable, s-maxage='+ttl}});
  if(cache&&ctx?.waitUntil)ctx.waitUntil(cache.put(k,res.clone()));
